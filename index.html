@@ -1,1 +1,3468 @@
-
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>Cardio3D — 心臟血管系統 3D 互動生理教具</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    /* === SECTION: CSS Aurora 設計系統 === */
+    :root {
+      color-scheme: dark;
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+      /* Semantic & Physiological Tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+      --oxy-red: #ef6363;
+      --oxy-red-tint: color-mix(in srgb, #ef6363 15%, transparent);
+      --deoxy-blue: #5ca4f7;
+      --deoxy-blue-tint: color-mix(in srgb, #5ca4f7 15%, transparent);
+      --amber-tint: color-mix(in srgb, #e8b954 14%, transparent);
+      --error-tint: color-mix(in srgb, #f27474 14%, transparent);
+      --viewport-bg: radial-gradient(circle at 50% 42%, #17272e 0%, #0b1114 78%);
+      --overlay-glass: color-mix(in srgb, #0c1214 82%, transparent);
+      --overlay-glass-strong: color-mix(in srgb, #111a1e 92%, transparent);
+      /* Fonts (Noto Sans TC prepended for Traditional Chinese legibility) */
+      --font-headline: 'Noto Sans TC', 'Instrument Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.05em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    /* App Shell */
+    .app-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    /* Header */
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .brand-subtitle {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    /* Presentation Timer */
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      padding: 0 var(--space-xs);
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    /* Module Navigation */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .mod-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mod-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mod-tab.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .mod-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .mod-tab-code {
+      margin-left: auto;
+      border-color: var(--outline-variant);
+    }
+    /* Workbench Main Grid */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workbench.code-mode {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .workbench * {
+      min-width: 0;
+    }
+    /* Mineral Panel */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-compact {
+      padding: var(--space-md);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    /* Stage 3D Container */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .viewport-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 490px;
+      height: 520px;
+      background: var(--viewport-bg);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    .viewport-wrap:active {
+      cursor: grabbing;
+    }
+    #heart-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .labels-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: var(--overlay-glass-strong);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 3px 8px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .heart-pin:hover,
+    .heart-pin.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .hud-top-left {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      pointer-events: none;
+    }
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--overlay-glass-strong);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .phase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+    }
+    .hud-top-right {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-xs);
+      max-width: 65%;
+    }
+    .cam-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--overlay-glass);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .cam-btn:hover,
+    .cam-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .hud-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+    }
+    .layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-chip[aria-pressed="true"] {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 50%, transparent);
+    }
+    .cam-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    /* Telemetry Row */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .metric-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .metric-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    /* ECG Strip */
+    .ecg-well {
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ecg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    #ecg-canvas {
+      width: 100%;
+      height: 88px;
+      min-height: 88px;
+      display: block;
+    }
+    /* Controls Grid */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .control-inputs {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      flex: 1;
+      min-height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 78px;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    /* Anatomy Inspector Card */
+    .anatomy-card {
+      border-left: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .anatomy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .anatomy-name {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .anatomy-en {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .status-chip.oxy {
+      background: var(--oxy-red-tint);
+      color: var(--oxy-red);
+      border-color: color-mix(in srgb, var(--oxy-red) 40%, transparent);
+    }
+    .status-chip.deoxy {
+      background: var(--deoxy-blue-tint);
+      color: var(--deoxy-blue);
+      border-color: color-mix(in srgb, var(--deoxy-blue) 40%, transparent);
+    }
+    .status-chip.amber {
+      background: var(--amber-tint);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    /* Right Module Column */
+    .module-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .module-view {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .module-view.active {
+      display: flex;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .section-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .sub-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sub-panel.active {
+      display: flex;
+    }
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-card h4 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    /* Hierarchy Interactive Pills */
+    .hierarchy-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-node {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-node.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    /* Micro-scale Canvases */
+    .sim-canvas-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+    #disk-canvas {
+      width: 100%;
+      height: 310px;
+      min-height: 310px;
+      display: block;
+    }
+    #hormone-canvas {
+      width: 100%;
+      height: 290px;
+      min-height: 290px;
+      display: block;
+    }
+    /* Fluid Compartments Bar */
+    .fluid-bar {
+      display: flex;
+      height: 32px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .fluid-icf {
+      width: 66.7%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fluid-isf {
+      width: 26.6%;
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--hairline);
+    }
+    .fluid-plasma {
+      width: 6.7%;
+      min-width: 68px;
+      background: var(--oxy-red-tint);
+      color: var(--oxy-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--hairline);
+    }
+    /* Cue Timeline */
+    .cue-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .cue-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .cue-time {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    /* Quiz */
+    .quiz-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.correct {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .quiz-opt.wrong {
+      background: var(--error-tint);
+      color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    /* Code Inspector */
+    .code-inspector {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .code-inspector.active {
+      display: flex;
+    }
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+      flex: 1;
+      max-width: 380px;
+    }
+    .text-input {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .code-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      max-height: 620px;
+      overflow: auto;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      padding: var(--space-md);
+    }
+    .code-line {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: var(--space-md);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .code-line.match {
+      background: var(--cyan-tint);
+    }
+    .line-num {
+      color: var(--secondary);
+      text-align: right;
+      user-select: none;
+    }
+    .inline-msg {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.2em;
+    }
+    /* Footer */
+    .studio-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .slider-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hierarchy-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .viewport-wrap {
+        min-height: 380px;
+        height: 400px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <div class="app-shell">
+   <!-- === SECTION: HTML 結構 === -->
+   <header class="studio-header">
+    <div class="brand-block">
+     <h1 class="brand-title">Cardio3D：心臟血管系統生理功能創意教具</h1>
+     <p class="brand-subtitle">15 分鐘期末分組報告互動展示平台 — 結合 3D 擬真心臟解剖、心肌間盤微觀傳導與血漿荷爾蒙運送</p>
+    </div>
+    <div class="header-tools">
+     <div class="timer-pill" aria-label="15 分鐘報告計時器">
+      <span class="metric-label">報告計時</span> <span id="timer-display" class="timer-readout">00:00 / 15:00</span> <button type="button" id="btn-timer-toggle" class="btn btn-sm btn-primary" onclick="togglePresentationTimer()">開始計時</button> <button type="button" class="btn btn-sm" onclick="resetPresentationTimer()">歸零</button>
+     </div>
+     <button type="button" id="btn-sound" class="btn" aria-pressed="false" onclick="toggleHeartSound()"> <i data-lucide="volume-2" aria-hidden="true"></i> <span>心音合成：關</span> </button> <button type="button" id="btn-reset-all" class="btn btn-danger" data-armed="false" onclick="handleResetAll(this)">重設實驗數據</button>
+    </div>
+   </header>
+   <nav class="module-nav" aria-label="報告章節與工具切換">
+    <button type="button" class="mod-tab active" data-mod="1" onclick="switchModule('1')"><span class="mod-num">01</span> 主題介紹</button> <button type="button" class="mod-tab" data-mod="2" onclick="switchModule('2')"><span class="mod-num">02</span> 生理機制</button> <button type="button" class="mod-tab" data-mod="3" onclick="switchModule('3')"><span class="mod-num">03</span> 教具設計理念</button> <button type="button" class="mod-tab" data-mod="4" onclick="switchModule('4')"><span class="mod-num">04</span> 教具設計與展示</button> <button type="button" class="mod-tab" data-mod="5" onclick="switchModule('5')"><span class="mod-num">05</span> 操作與展示指引</button> <button type="button" class="mod-tab" data-mod="6" onclick="switchModule('6')"><span class="mod-num">06</span> 預期學習成效</button> <button type="button" class="mod-tab mod-tab-code" data-mod="code" onclick="switchModule('code')"><span class="mod-num">&lt;/&gt;</span> 完整原始碼</button>
+   </nav>
+   <main id="main-workbench" class="workbench">
+    <!-- Left Stage: 3D Heart Viewport + Telemetry + Controls -->
+    <section id="stage-3d-panel" class="stage-column" aria-label="3D 擬真心臟互動舞台">
+     <div class="panel viewport-card">
+      <div id="heart-canvas-wrap" class="viewport-wrap">
+       <canvas id="heart-3d-canvas"></canvas>
+       <div id="heart-labels-overlay" class="labels-overlay"></div>
+       <div class="hud-top-left">
+        <div class="phase-badge">
+         <span class="phase-dot" aria-hidden="true"></span> <span id="cycle-phase-text">心室射血期 (Ventricular Ejection)</span>
+        </div>
+        <div id="fallback-3d-notice" class="phase-badge" style="display:none;">
+         <span>已啟用 2D 高畫質心臟剖面備援渲染</span>
+        </div>
+       </div>
+       <div class="hud-top-right" role="group" aria-label="3D 視角預設">
+        <button type="button" class="cam-btn active" data-cam="anterior" onclick="setCameraPreset('anterior')">正面全景</button> <button type="button" class="cam-btn" data-cam="cutaway" onclick="setCameraPreset('cutaway')">心室剖面</button> <button type="button" class="cam-btn" data-cam="valves" onclick="setCameraPreset('valves')">四大瓣膜</button> <button type="button" class="cam-btn" data-cam="coronary" onclick="setCameraPreset('coronary')">冠狀動脈</button> <button type="button" class="cam-btn" data-cam="right" onclick="setCameraPreset('right')">右心靜脈</button> <button type="button" class="cam-btn" data-cam="left" onclick="setCameraPreset('left')">左心動脈</button>
+       </div>
+      </div>
+      <div class="hud-bottom-bar">
+       <div class="layer-toggles" role="group" aria-label="解剖圖層開關">
+        <button type="button" id="tog-cutaway" class="toggle-chip" aria-pressed="false" onclick="toggleLayer('cutaway')">剖面透視</button> <button type="button" id="tog-flow" class="toggle-chip" aria-pressed="true" onclick="toggleLayer('flow')">血流粒子</button> <button type="button" id="tog-valves" class="toggle-chip" aria-pressed="true" onclick="toggleLayer('valves')">四大瓣膜</button> <button type="button" id="tog-conduction" class="toggle-chip" aria-pressed="true" onclick="toggleLayer('conduction')">電氣傳導</button> <button type="button" id="tog-coronary" class="toggle-chip" aria-pressed="true" onclick="toggleLayer('coronary')">冠狀動脈</button> <button type="button" id="tog-labels" class="toggle-chip" aria-pressed="true" onclick="toggleLayer('labels')">3D 標註</button> <button type="button" id="tog-rotate" class="toggle-chip" aria-pressed="false" onclick="toggleLayer('autoRotate')">自動旋轉</button>
+       </div>
+       <span class="cam-hint">拖曳旋轉 · 滾輪縮放 · 點擊構造看解說</span>
+      </div>
+     </div>
+     <!-- Telemetry Cards -->
+     <div class="telemetry-grid">
+      <div class="metric-tile">
+       <span class="metric-label">心率 Heart Rate</span> <span id="val-hr" class="metric-value">72</span> <span class="metric-unit">BPM (次/分)</span>
+      </div>
+      <div class="metric-tile">
+       <span class="metric-label">心搏量 Stroke Volume</span> <span id="val-sv" class="metric-value">70</span> <span class="metric-unit">mL / 次</span>
+      </div>
+      <div class="metric-tile">
+       <span class="metric-label">心輸出量 Cardiac Output</span> <span id="val-co" class="metric-value">5.04</span> <span class="metric-delta">L / min</span>
+      </div>
+      <div class="metric-tile">
+       <span class="metric-label">體循環血壓 BP</span> <span id="val-bp" class="metric-value">118/78</span> <span class="metric-unit">mmHg</span>
+      </div>
+     </div>
+     <!-- ECG Strip -->
+     <div class="panel ecg-well">
+      <div class="ecg-header">
+       <span>即時心電圖 (Lead II ECG) 與主動脈壓波形同步</span> <span id="ecg-status-label">正常竇性節律 · P-QRS-T 同步</span>
+      </div>
+      <canvas id="ecg-canvas"></canvas>
+     </div>
+     <!-- Heart Rate & Flow Sliders -->
+     <div class="panel panel-compact controls-panel">
+      <div class="slider-row">
+       <div class="control-group">
+        <label for="slider-bpm" class="control-label"> <span>心率調整 (40–180 BPM)</span> <span id="bpm-zone-label" class="status-chip">正常靜息</span> </label>
+        <div class="control-inputs">
+         <input type="range" id="slider-bpm" min="40" max="180" step="1" value="72" oninput="syncBpmFromSlider(this.value)"> <input type="number" id="input-bpm" class="num-input" min="40" max="180" value="72" aria-label="心率數值輸入" oninput="syncBpmFromNumber(this.value)">
+        </div>
+       </div>
+       <div class="control-group">
+        <label for="slider-flow" class="control-label"> <span>血液流速倍率 (0.3x–2.5x)</span> <span id="flow-zone-label">生理標準流速</span> </label>
+        <div class="control-inputs">
+         <input type="range" id="slider-flow" min="0.3" max="2.5" step="0.1" value="1.0" oninput="syncFlowFromSlider(this.value)"> <input type="number" id="input-flow" class="num-input" min="0.3" max="2.5" step="0.1" value="1.0" aria-label="血流倍率數值輸入" oninput="syncFlowFromNumber(this.value)">
+        </div>
+       </div>
+      </div>
+      <div class="preset-row" role="group" aria-label="生理狀態快速預設">
+       <button type="button" class="btn btn-sm" onclick="applyPhysioPreset('rest')">靜息狀態 (72 BPM)</button> <button type="button" class="btn btn-sm" onclick="applyPhysioPreset('exercise')">有氧運動 (138 BPM)</button> <button type="button" class="btn btn-sm" onclick="applyPhysioPreset('sympathetic')">腎上腺素亢奮 (165 BPM)</button> <button type="button" class="btn btn-sm" onclick="applyPhysioPreset('vagal')">副交感休息 (52 BPM)</button>
+      </div>
+     </div>
+     <!-- Selected Structure Card -->
+     <div id="anatomy-info-card" class="panel panel-compact anatomy-card">
+      <div class="anatomy-head">
+       <div>
+        <h3 id="anat-title" class="anatomy-name">左心室 (Left Ventricle)</h3>
+        <span id="anat-en" class="anatomy-en">LV · 厚壁體循環幫浦</span>
+       </div>
+       <span id="anat-chip" class="status-chip oxy">含氧血 · 120/8 mmHg</span>
+      </div>
+      <p id="anat-desc" style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">心肌壁厚度約為右心室的 3 倍，負責將肺靜脈回流的充氧血經主動脈瓣高壓泵出至全身動脈。點擊 3D 模型任意部位或下方快速標籤可切換檢視構造。</p>
+      <div class="preset-row" id="anat-quick-pills"></div>
+     </div>
+    </section>
+    <!-- Right Column: 6 Presentation Modules -->
+    <section id="module-panel" class="module-column" aria-label="六大簡報模組內容">
+     <!-- MODULE 1: 主題介紹 -->
+     <article id="mod-1" class="panel module-view active">
+      <h2 class="section-title">01 主題介紹：心臟血管系統與體內恆定</h2>
+      <p class="section-lede">生理學是研究生命體如何運作的學問，範圍從個別分子互動拓展至器官整合功能。心臟血管系統扮演全身物質運輸與<strong>恆定 (Homeostasis)</strong> 調控的核心引擎。</p>
+      <div class="well">
+       <p style="margin:0 0 var(--space-sm); font-size:var(--label-size); font-weight:700; color:var(--primary);">身體組成四層次（點擊切換檢視心血管對應構造）</p>
+       <div class="hierarchy-steps" role="tablist" aria-label="身體組織層次">
+        <button type="button" class="step-node active" data-hier="cell" onclick="selectHierarchy('cell')">1. 細胞 Cell</button> <button type="button" class="step-node" data-hier="tissue" onclick="selectHierarchy('tissue')">2. 組織 Tissue</button> <button type="button" class="step-node" data-hier="organ" onclick="selectHierarchy('organ')">3. 器官 Organ</button> <button type="button" class="step-node" data-hier="system" onclick="selectHierarchy('system')">4. 系統 System</button>
+       </div>
+       <div id="hierarchy-detail" style="margin-top:var(--space-md); font-size:0.9rem; color:var(--on-surface-variant);">
+        <strong style="color:var(--on-surface);">心肌細胞 (Cardiomyocyte)：</strong>最簡單但保持生命功能特質的構造單位，經細胞分化成為特化收縮細胞，通常帶有單核並具橫紋與間盤構造。
+       </div>
+      </div>
+      <div class="card-grid">
+       <div class="info-card">
+        <h4>報告任務目標</h4>
+        <p>將抽象的心臟機械收縮、微觀心肌電偶聯與血漿荷爾蒙運送，轉化為無醫學背景者也能直觀操作的 3D 多尺度互動教具。</p>
+       </div>
+       <div class="info-card">
+        <h4>15 分鐘時間配置</h4>
+        <p>0–2 分主題導入 · 2–9 分三大生理機制拆解 · 9–12 分教具設計與實機展示 · 12–15 分操作指引與學習成效評估。</p>
+       </div>
+      </div>
+      <div class="data-table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>報告階段</th>
+          <th>核心主題</th>
+          <th class="num-col">建議時長</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>Part 1</td>
+          <td>主題介紹與身體組織層次</td>
+          <td class="num-col">02:00</td>
+         </tr>
+         <tr>
+          <td>Part 2</td>
+          <td>三大機制：雙循環、間盤傳導、激素運送</td>
+          <td class="num-col">05:30</td>
+         </tr>
+         <tr>
+          <td>Part 3–4</td>
+          <td>教具設計理念與 3D/微觀實機操作展示</td>
+          <td class="num-col">04:30</td>
+         </tr>
+         <tr>
+          <td>Part 5–6</td>
+          <td>操作指引、隨堂測驗與預期學習成效</td>
+          <td class="num-col">03:00</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </article>
+     <!-- MODULE 2: 生理機制 -->
+     <article id="mod-2" class="panel module-view">
+      <h2 class="section-title">02 生理機制：宏觀血流、微觀間盤與分子運送</h2>
+      <p class="section-lede">本教具將心血管系統拆解為三個尺度互相連動：器官血液循環與體液分佈、細胞間盤同步傳導、以及血液內分泌化學信使運送。</p>
+      <div class="sub-tabs" role="tablist" aria-label="生理機制子分頁">
+       <button type="button" class="btn btn-sm btn-active" data-sub="2a" onclick="switchMechTab('2a')">2A 血液流動與體液分佈</button> <button type="button" class="btn btn-sm" data-sub="2b" onclick="switchMechTab('2b')">2B 心肌間盤微觀傳導</button> <button type="button" class="btn btn-sm" data-sub="2c" onclick="switchMechTab('2c')">2C 激素血液運送</button>
+      </div>
+      <!-- 2A: 血液流動與體液分佈 -->
+      <div id="sub-2a" class="sub-panel active">
+       <div class="well">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+         <strong style="font-size:0.95rem;">人體雙循環壓力梯度與含氧狀態路徑</strong> <button type="button" class="btn btn-sm" onclick="setCameraPreset('cutaway')">同步看 3D 心室剖面</button>
+        </div>
+        <svg viewBox="0 0 640 210" style="width:100%; height:auto; display:block;" aria-hidden="true">
+         <rect x="12" y="18" width="135" height="68" rx="8" fill="var(--primary-container)" stroke="var(--deoxy-blue)" stroke-width="1.5"></rect> <text x="79" y="44" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="middle">右心房 / 右心室</text> <text x="79" y="65" fill="var(--deoxy-blue)" font-size="11" text-anchor="middle">缺氧血 · 25/4 mmHg</text> <rect x="252" y="18" width="135" height="68" rx="8" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"></rect> <text x="319" y="44" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="middle">肺部微血管網</text> <text x="319" y="65" fill="var(--tertiary)" font-size="11" text-anchor="middle">氣體交換 O₂ ↑ CO₂ ↓</text> <rect x="492" y="18" width="135" height="68" rx="8" fill="var(--oxy-red-tint)" stroke="var(--oxy-red)" stroke-width="1.5"></rect> <text x="559" y="44" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="middle">左心房 / 左心室</text> <text x="559" y="65" fill="var(--oxy-red)" font-size="11" text-anchor="middle">充氧血 · 120/8 mmHg</text> <rect x="210" y="130" width="220" height="64" rx="8" fill="var(--surface-container-high)" stroke="var(--warning)" stroke-width="1.5"></rect> <text x="320" y="156" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="middle">全身器官組織微血管網</text> <text x="320" y="176" fill="var(--warning)" font-size="11" text-anchor="middle">組織間液交換 · 荷爾蒙目標細胞</text> <path d="M 147 52 L 244 52" stroke="var(--deoxy-blue)" stroke-width="3" fill="none"></path> <polygon points="244,47 252,52 244,57" fill="var(--deoxy-blue)"></polygon> <text x="198" y="42" fill="var(--on-surface-variant)" font-size="10" text-anchor="middle">肺動脈幹</text> <path d="M 387 52 L 484 52" stroke="var(--oxy-red)" stroke-width="3" fill="none"></path> <polygon points="484,47 492,52 484,57" fill="var(--oxy-red)"></polygon> <text x="438" y="42" fill="var(--on-surface-variant)" font-size="10" text-anchor="middle">四條肺靜脈</text> <path d="M 559 86 L 559 162 L 438 162" stroke="var(--oxy-red)" stroke-width="3" fill="none"></path> <polygon points="438,157 430,162 438,167" fill="var(--oxy-red)"></polygon> <text x="515" y="148" fill="var(--oxy-red)" font-size="10" text-anchor="middle">主動脈體循環</text> <path d="M 210 162 L 79 162 L 79 94" stroke="var(--deoxy-blue)" stroke-width="3" fill="none"></path> <polygon points="74,94 79,86 84,94" fill="var(--deoxy-blue)"></polygon> <text x="135" y="148" fill="var(--deoxy-blue)" font-size="10" text-anchor="middle">上下腔靜脈回流</text>
+        </svg>
+       </div>
+       <div class="well">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+         <strong style="font-size:0.95rem;">體液分佈比例（70 kg 成人約 42 L 體液）</strong> <span id="fluid-plasma-readout" class="status-chip oxy">血漿約 2.8–3.0 L</span>
+        </div>
+        <div class="fluid-bar" role="img" aria-label="細胞內液佔三分之二，細胞外液佔三分之一含組織間液與血漿">
+         <div class="fluid-icf">細胞內液 ICF 67% (28L)</div>
+         <div class="fluid-isf">組織間液 26% (11L)</div>
+         <div class="fluid-plasma">血漿 7%</div>
+        </div>
+        <p style="margin:var(--space-sm) 0 0; font-size:0.875rem; color:var(--on-surface-variant);">血漿僅占全身體液約 7%（細胞外液的 20%），卻透過心室高速泵送每分鐘完成全身 5 公升循環，維繫組織間液與細胞內液之間的電解質、養分與氣體恆定。</p>
+       </div>
+      </div>
+      <!-- 2B: 心肌間盤微觀傳導 -->
+      <div id="sub-2b" class="sub-panel">
+       <div class="sim-canvas-box">
+        <canvas id="disk-canvas"></canvas>
+       </div>
+       <div class="panel panel-compact" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+        <div class="slider-row">
+         <div class="control-group">
+          <label for="slider-tension" class="control-label"> <span>心肌收縮張力負荷 (胞橋小體拉力測試)</span> <span id="tension-val-label">標準 100%</span> </label> <input type="range" id="slider-tension" min="40" max="200" step="5" value="100" oninput="updateDiskTension(this.value)">
+         </div>
+         <div class="control-group" style="justify-content:end;">
+          <div class="preset-row">
+           <button type="button" class="btn btn-sm btn-primary" onclick="triggerDiskImpulse()">⚡ 觸發動作電位脈衝</button> <button type="button" id="btn-gap-block" class="btn btn-sm" aria-pressed="false" onclick="toggleGapBlock()">模擬隙形連結阻滯</button> <button type="button" id="btn-hypocalcemia" class="btn btn-sm" aria-pressed="false" onclick="toggleHypocalcemia()">低血鈣異常 (40%)</button>
+          </div>
+         </div>
+        </div>
+        <p id="disk-status-desc" style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);"><strong>間盤 (Intercalated Disk)：</strong>相鄰單核心肌細胞頭尾相連。上方<strong>隙形連結 (Gap Junction)</strong> 讓離子無須分泌至細胞外液即可跨細胞傳導，達成同步搏動；下方<strong>胞橋小體 (Desmosome)</strong> 將肌原纖維 Z 盤錨定在一起，抵抗高壓收縮拉力。</p>
+       </div>
+       <div class="data-table-wrap">
+        <table>
+         <thead>
+          <tr>
+           <th>比較項目</th>
+           <th>骨骼肌 Skeletal</th>
+           <th>心肌 Cardiac</th>
+           <th>平滑肌 Smooth</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>細胞核與形態</td>
+           <td>狹長多核圓柱形</td>
+           <td>單核、短分支狀</td>
+           <td>單核、紡錘形</td>
+          </tr>
+          <tr>
+           <td>橫紋與肌節</td>
+           <td>明顯橫紋 (有肌節)</td>
+           <td>明顯橫紋 (結合骨骼肌特性)</td>
+           <td>無橫紋 (附著於緻密體)</td>
+          </tr>
+          <tr>
+           <td>細胞間連結</td>
+           <td>獨立肌纖維，無電偶聯</td>
+           <td>間盤 (胞橋小體 + 隙形連結)</td>
+           <td>單一單位平滑肌具隙形連結</td>
+          </tr>
+          <tr>
+           <td>神經調控</td>
+           <td>體神經（意志控制）</td>
+           <td>自主神經調節（無意志控制）</td>
+           <td>自主神經＋旁泌物質</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <!-- 2C: 激素血液運送 -->
+      <div id="sub-2c" class="sub-panel">
+       <div class="sim-canvas-box">
+        <canvas id="hormone-canvas"></canvas>
+       </div>
+       <div class="panel panel-compact" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+        <div class="control-group">
+         <label class="control-label"><span>選擇細胞間化學信使機制 (Week 3 課程核心)</span></label>
+         <div class="preset-row">
+          <button type="button" class="btn btn-sm btn-active" data-msg="endocrine" onclick="setMessengerMode('endocrine')">荷爾蒙 (內分泌血液運送)</button> <button type="button" class="btn btn-sm" data-msg="paracrine" onclick="setMessengerMode('paracrine')">旁泌物質 (局部擴散)</button> <button type="button" class="btn btn-sm" data-msg="neuro" onclick="setMessengerMode('neuro')">神經遞質 (突觸間隙)</button> <button type="button" class="btn btn-sm" data-msg="juxtacrine" onclick="setMessengerMode('juxtacrine')">觸泌 (膜蛋白接觸)</button>
+         </div>
+        </div>
+        <div class="slider-row">
+         <div class="control-group">
+          <label for="slider-hormone-conc" class="control-label"> <span>信使分泌濃度</span> <span id="hormone-conc-label">正常基礎濃度 (50%)</span> </label> <input type="range" id="slider-hormone-conc" min="10" max="100" step="5" value="50" oninput="updateHormoneConc(this.value)">
+         </div>
+         <div class="control-group" style="justify-content:end;">
+          <div class="preset-row">
+           <button type="button" class="btn btn-sm btn-primary" onclick="injectEpinephrine()">注入腎上腺素 (加速心跳)</button> <button type="button" class="btn btn-sm" onclick="injectAnp()">釋放 ANP 心房利鈉肽</button>
+          </div>
+         </div>
+        </div>
+        <p id="hormone-mode-desc" style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);"><strong>荷爾蒙 (Hormone)：</strong>由內分泌腺體或零散分泌細胞製造，透過<strong>血液循環</strong>長距離輸送至全身，但僅有具備專一性受體的「目標細胞」會產生生理反應。</p>
+       </div>
+      </div>
+     </article>
+     <!-- MODULE 3: 教具設計理念 -->
+     <article id="mod-3" class="panel module-view">
+      <h2 class="section-title">03 教具設計理念：從抽象公式到直觀可視化</h2>
+      <p class="section-lede">依據期末教具設計規範，我們將艱深的生理機制轉譯為「無醫學與生物學背景者也能在 30 秒內玩懂」的三層互動式視覺模型。</p>
+      <div class="card-grid">
+       <div class="info-card">
+        <h4>1. 空間化解剖：解決 2D 平面死背</h4>
+        <p>傳統課本平面圖常讓初學者混淆左右心室方向與大血管前後重疊關係。Cardio3D 透過自由旋轉、剖面透視與點擊發光，瞬間建立立體空間感。</p>
+       </div>
+       <div class="info-card">
+        <h4>2. 生活化類比：雙幫浦與鑰匙鎖頭</h4>
+        <p>將右心比喻為「送往肺部換氣的短程低壓幫浦」、左心為「高壓供水全棟大樓的主幫浦」；隙形連結如高速電力接頭，荷爾蒙受體如專用鑰匙孔。</p>
+       </div>
+       <div class="info-card">
+        <h4>3. 因果即時連動：拉動滑桿即見結果</h4>
+        <p>調整心率或注射腎上腺素時，3D 心臟搏動、瓣膜開合頻率、ECG 波形與微血管流速同步改變，強化「刺激 → 整合 → 效應」的系統思考。</p>
+       </div>
+       <div class="info-card">
+        <h4>4. 跨尺度無縫切換</h4>
+        <p>從 10 公分等級的器官 3D 模型，直接下鑽至微米級間盤離子通道與奈米級荷爾蒙受體結合，完整呈現生理學「分子至器官整合」的本質。</p>
+       </div>
+      </div>
+      <div class="well">
+       <h4 style="margin:0 0 var(--space-xs); color:var(--primary);">恆定負回饋反射弧 (Homeostatic Reflex Arc) 在本教具的體現</h4>
+       <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">運動或低血壓刺激 (Stimulus) → 頸動脈竇壓力受體 (Receptor) → 延腦心血管整合中心 (Integrating Center) → 交感神經輸出與腎上腺素分泌 (Efferent &amp; Hormone) → 心肌收縮力與心率上升 (Effector)，使血壓與氧氣輸送恢復恆定。</p>
+      </div>
+     </article>
+     <!-- MODULE 4: 教具設計與展示 -->
+     <article id="mod-4" class="panel module-view">
+      <h2 class="section-title">04 教具設計與展示：多尺度整合實機實驗台</h2>
+      <p class="section-lede">展示時可在此直接觸發四種經典生理情境劇本，同時觀察左側 3D 心臟、下方心電圖與微觀間盤/血漿動態的連動變化。</p>
+      <div class="card-grid">
+       <button type="button" class="info-card" style="text-align:left; cursor:pointer;" onclick="runScenario('baseline')"> <span class="status-chip">劇本 A · 基準對照</span> 
+        <h4>正常恆定靜息 (72 BPM)</h4> 
+        <p>展示標準竇性節律、雙心室 3:1 壁厚對比、四大瓣膜依序開合與穩定的血漿運送速率。</p> </button> <button type="button" class="info-card" style="text-align:left; cursor:pointer;" onclick="runScenario('sprint')"> <span class="status-chip amber">劇本 B · 運動交感</span> 
+        <h4>跑步衝刺與腎上腺素激增</h4> 
+        <p>心率飆升至 152 BPM、血流速度 2.1x、高濃度腎上腺素經血漿結合心肌受體、胞橋小體承受高張力。</p> </button> <button type="button" class="info-card" style="text-align:left; cursor:pointer;" onclick="runScenario('conduction')"> <span class="status-chip oxy">劇本 C · 微觀異常</span> 
+        <h4>低血鈣與間盤傳導延遲示範</h4> 
+        <p>開啟電氣傳導與微觀間盤視窗，觀察低血鈣引發鈉離子通道異常去極化與隙形連結阻滯對同步收縮的影響。</p> </button> <button type="button" class="info-card" style="text-align:left; cursor:pointer;" onclick="runScenario('valves_tour')"> <span class="status-chip">劇本 D · 瓣膜防逆流</span> 
+        <h4>四大瓣膜俯視與剖面透視</h4> 
+        <p>自動切換至瓣膜俯視角並開啟剖面透視，清楚展示三尖瓣、二尖瓣與主動脈瓣如何防止血液逆流。</p> </button>
+      </div>
+      <div class="well">
+       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+        <strong>同步微觀狀態監測摘要</strong> <button type="button" class="btn btn-sm" onclick="switchModule('2'); switchMechTab('2b');">打開完整微觀實驗室</button>
+       </div>
+       <div class="card-grid">
+        <div class="info-card">
+         <h4>電機械耦合狀態</h4>
+         <p id="sync-disk-summary">間盤隙形連結暢通，動作電位 100% 同步傳遞至相鄰心肌細胞。</p>
+        </div>
+        <div class="info-card">
+         <h4>血液信使運送狀態</h4>
+         <p id="sync-hormone-summary">血漿流速 1.0x，荷爾蒙正沿體循環運送至專一性目標細胞受體。</p>
+        </div>
+       </div>
+      </div>
+     </article>
+     <!-- MODULE 5: 操作與展示指引 -->
+     <article id="mod-5" class="panel module-view">
+      <h2 class="section-title">05 教具操作與 15 分鐘現場展示指引</h2>
+      <p class="section-lede">報告者可依下列時間軸點擊「載入此段展示畫面」，系統會立即把 3D 心臟視角、圖層與心率切換至該分鐘所需的最佳教學狀態。</p>
+      <div class="cue-list">
+       <div class="cue-item">
+        <div>
+         <span class="cue-time">00:00 – 02:00 · 破題與構造全景</span>
+         <p style="margin:2px 0 0; font-size:0.875rem; color:var(--on-surface-variant);">介紹心臟位於胸腔、雙循環分工，旋轉 3D 模型指出上下腔靜脈與主動脈弓。</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="loadPresentationCue(1)">載入視角</button>
+       </div>
+       <div class="cue-item">
+        <div>
+         <span class="cue-time">02:00 – 05:30 · 剖面壁厚與瓣膜防逆流</span>
+         <p style="margin:2px 0 0; font-size:0.875rem; color:var(--on-surface-variant);">開啟「剖面透視」，比較左心室壁厚為右心室 3 倍，並切換瓣膜俯視觀察第一、第二心音來源。</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="loadPresentationCue(2)">載入視角</button>
+       </div>
+       <div class="cue-item">
+        <div>
+         <span class="cue-time">05:30 – 09:00 · 心肌間盤微觀演示</span>
+         <p style="margin:2px 0 0; font-size:0.875rem; color:var(--on-surface-variant);">切換至「2B 心肌間盤」，點擊觸發脈衝展示隙形連結電偶聯與胞橋小體抗張力。</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="loadPresentationCue(3)">載入視角</button>
+       </div>
+       <div class="cue-item">
+        <div>
+         <span class="cue-time">09:00 – 12:30 · 荷爾蒙血流與腎上腺素實測</span>
+         <p style="margin:2px 0 0; font-size:0.875rem; color:var(--on-surface-variant);">切換至「2C 激素運送」並注入腎上腺素，讓觀眾目睹心率與血流粒子加速。</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="loadPresentationCue(4)">載入視角</button>
+       </div>
+       <div class="cue-item">
+        <div>
+         <span class="cue-time">12:30 – 15:00 · 隨堂互動 Q&amp;A</span>
+         <p style="margin:2px 0 0; font-size:0.875rem; color:var(--on-surface-variant);">切至「06 預期學習成效」，邀請現場同學回答 5 題觀念快問快答。</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="loadPresentationCue(5)">載入視角</button>
+       </div>
+      </div>
+      <div class="well">
+       <h4 style="margin:0 0 var(--space-xs); color:var(--primary);">操作快捷鍵與互動提示</h4>
+       <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">滑鼠左鍵拖曳：360° 旋轉心臟 ｜ 滾輪 / 雙指捏合：放大檢視瓣膜或冠狀動脈 ｜ 點擊模型任一腔室或血管：顯示該構造中文名稱、壓力與功能摘要。</p>
+      </div>
+     </article>
+     <!-- MODULE 6: 預期學習成效 -->
+     <article id="mod-6" class="panel module-view">
+      <h2 class="section-title">06 預期學習成效與隨堂理解檢測</h2>
+      <p class="section-lede">預期非醫學相關背景的同學在 15 分鐘展示後，能達成以下認知目標，並可透過下方即時測驗驗證教學成效。</p>
+      <div class="card-grid">
+       <div class="info-card">
+        <span class="status-chip">空間理解 +85%</span>
+        <h4>精準辨識血流與瓣膜順序</h4>
+        <p>不再死背口訣，能直觀指出右心處理缺氧血、左心高壓供應全身，以及四大瓣膜防止逆流的時序。</p>
+       </div>
+       <div class="info-card">
+        <span class="status-chip">跨尺度連結</span>
+        <h4>理解為何心臟能「整體同步跳動」</h4>
+        <p>掌握間盤中「隙形連結傳電、胞橋小體抗拉」的雙重角色，區分心肌、骨骼肌與平滑肌差異。</p>
+       </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+       <h3 style="margin:0; font-size:var(--subhead-size);">隨堂即時理解測驗 (<span id="quiz-score-text">尚未作答 0 / 5</span>)</h3>
+       <button type="button" id="btn-reset-quiz" class="btn btn-sm" data-armed="false" onclick="resetQuiz(this)">清除測驗紀錄</button>
+      </div>
+      <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+     </article>
+    </section>
+    <!-- Full-Width Code Inspector View -->
+    <section id="mod-code" class="panel code-inspector" aria-label="完整原始碼檢視器">
+     <div class="code-toolbar">
+      <div>
+       <h2 class="section-title">完整原始碼檢視器 (Source Code Inspector)</h2>
+       <p class="section-lede" style="margin-top:var(--space-xs);">提供評審與同學檢視本互動教具完整的 HTML、CSS 與 JavaScript/Three.js 實作架構，支援段落篩選與一鍵下載。</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:end;">
+       <div class="search-box">
+        <label for="code-search" class="control-label">搜尋程式碼關鍵字</label> <input type="text" id="code-search" class="text-input" placeholder="例如：Valve、GapJunction、createHeart..." oninput="filterCodeView()">
+       </div>
+       <button type="button" class="btn btn-primary" onclick="copyFullSourceCode()">複製完整原始碼</button> <button type="button" class="btn" onclick="downloadSourceHtml()">下載 .html</button>
+      </div>
+     </div>
+     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+      <div class="preset-row" role="group" aria-label="程式碼段落篩選">
+       <button type="button" class="btn btn-sm btn-active" data-codesec="all" onclick="setCodeSection('all')">完整檔案 (All)</button> <button type="button" class="btn btn-sm" data-codesec="css" onclick="setCodeSection('css')">CSS Aurora 設計系統</button> <button type="button" class="btn btn-sm" data-codesec="html" onclick="setCodeSection('html')">HTML 六大模組架構</button> <button type="button" class="btn btn-sm" data-codesec="three" onclick="setCodeSection('three')">Three.js 3D 心臟引擎</button> <button type="button" class="btn btn-sm" data-codesec="micro" onclick="setCodeSection('micro')">間盤與荷爾蒙微觀模擬</button>
+      </div>
+      <span id="code-stats-msg" class="inline-msg"></span>
+     </div>
+     <div id="code-well" class="code-well" tabindex="0" aria-label="原始碼內容區塊"></div>
+    </section>
+   </main>
+   <footer class="studio-footer">
+    <span>資料來源整理自：跨院通識選修《人體生理功能解密：生理學入門》Week 3 恆定與細胞生理、Week 4 肌肉及心肌生理課程講義，暨期末分組報告創意教具設計規範。</span> <span>Cardio3D 多尺度生理教學系統 · 單檔獨立離線可執行架構</span>
+   </footer>
+  </div>
+  <script data-api-capabilities="CgoBGQQICg4CAwYH">(function(){'use strict';/*
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+var aa=this||self;function ba(a){var b=typeof a;return b!="object"?b:a?Array.isArray(a)?"array":b:"null"}function ca(a){return a};function da(a){aa.setTimeout(()=>{throw a;},0)};var ea,fa;a:{for(var ha=["CLOSURE_FLAGS"],ia=aa,ja=0;ja<ha.length;ja++)if(ia=ia[ha[ja]],ia==null){fa=null;break a}fa=ia}var ka=fa&&fa[748402147];ea=ka!=null?ka:!0;var la=/[-_.]/g,ma={"-":"+",_:"/",".":"="};function na(a){return ma[a]||""}function oa(a){a=la.test(a)?a.replace(la,na):a;a=atob(a);var b=new Uint8Array(a.length);for(let c=0;c<a.length;c++)b[c]=a.charCodeAt(c);return b}var k={};var u=class{constructor(a,b){pa(b);this.h=a;if(a!=null&&a.length===0)throw Error("ByteString should be constructed with non-empty values");}},qa;function pa(a){if(a!==k)throw Error("illegal external caller");};function ra(a,b){a.__closure__error__context__984382||(a.__closure__error__context__984382={});a.__closure__error__context__984382.severity=b};var sa=void 0;function ta(a){a=Error(a);ra(a,"warning");return a}function ua(a,b){if(a!=null){var c=sa??={};var d=c[a]||0;d>=b||(c[a]=d+1,a=Error(),ra(a,"incident"),da(a))}};function v(a,b=!1){return b&&Symbol.for&&a?Symbol.for(a):a!=null?Symbol(a):Symbol()}var va=v(),wa=v(),w=v(),xa=v(),ya=v(),za=v("m_m",!0);var y=v("jas",!0),z,Aa=[];Aa[y]=7;z=Object.freeze(Aa);function A(a){a[y]|=34;return a}function Ba(a){a[y]|=8192;return a}function Ca(a){a[y]|=32;return a}function Da(a,b){2&b&&(a|=2);return a|1};var Ea={};function B(a){return a!=null&&a[za]===Ea}function E(a,b){return b===void 0?a.h!==F&&!!(2&(a.j[y]|0)):!!(2&b)&&a.h!==F}var F={};class Fa{constructor(a,b,c){this.h=a;this.i=b;this.l=c}next(){var a=this.h.next();a.done||(a.value=this.i.call(this.l,a.value));return a}[Symbol.iterator](){return this}}Object.freeze({});
+function Ga(a,b,c){var d=b&128?0:-1,e=a.length,f;if(f=!!e)f=a[e-1],f=f!=null&&typeof f==="object"&&f.constructor===Object;var g=e+(f?-1:0);for(b=b&128?1:0;b<g;b++)c(b-d,a[b]);if(f){a=a[e-1];for(let h in a)!isNaN(h)&&c(+h,a[h])}}var Ha={};function Ia(a){a.ba=!0;return a};var Ja=Ia(a=>typeof a==="number"),Ka=Ia(a=>typeof a==="string");function I(a){if(Ka(a)){if(!/^\s*(?:-?[1-9]\d*|0)?\s*$/.test(a))throw Error(String(a));}else if(Ja(a)&&!Number.isSafeInteger(a))throw Error(String(a));return BigInt(a)}var Na=Ia(a=>a>=La&&a<=Ma),La=BigInt(Number.MIN_SAFE_INTEGER),Ma=BigInt(Number.MAX_SAFE_INTEGER);function Oa(a,b){var c=a<0;c&&(a=0-a);var d=a>>>0;a=(a-d)/4294967296>>>0;c?(c=d,d=~a,c?c=~c+1:d+=1,b=b.call(void 0,c>>>0,d>>>0)):b=b.call(void 0,d,a);return b}function Pa(a,b){var c=b&2147483648;c&&(a=~a+1>>>0,b=~b>>>0,a==0&&(b=b+1>>>0));var d=b*4294967296+(a>>>0);a=Number.isSafeInteger(d)?d:Qa(a,b);return typeof a==="number"?c?-a:a:c?"-"+a:a}function Qa(a,b){b>>>=0;a>>>=0;var c;b<=2097151?c=""+(4294967296*b+a):c=""+(BigInt(b)<<BigInt(32)|BigInt(a));return c}
+function Ra(a,b){return b&2147483648?""+(BigInt(b|0)<<BigInt(32)|BigInt(a>>>0)):Qa(a,b)};var Sa=typeof BigInt==="function"?BigInt.asIntN:void 0,J=Number.isSafeInteger,K=Number.isFinite,Ta=Math.trunc;function Ua(a){if(a==null||typeof a==="number")return a;if(a==="NaN"||a==="Infinity"||a==="-Infinity")return Number(a)}var Va=/^-?([1-9][0-9]*|0)(\.[0-9]+)?$/;function Wa(a){switch(typeof a){case "bigint":return!0;case "number":return K(a);case "string":return Va.test(a);default:return!1}}function Xa(a){if(a!=null){if(!K(a))throw ta("enum");a|=0}return a}
+function Ya(a){return a==null?a:K(a)?a|0:void 0}function Za(a){if(a!=null){if(typeof a!=="number")throw ta("int32");if(!K(a))throw ta("int32");a|=0}return a}function $a(a){if(a==null)return a;if(typeof a==="string"&&a)a=+a;else if(typeof a!=="number")return;return K(a)?a|0:void 0}function ab(a){a=Ta(a);return J(a)?String(a):Oa(a,Ra)}function bb(a){var b=Ta(Number(a));if(J(b))return I(b);b=a.indexOf(".");b!==-1&&(a=a.substring(0,b));return I(Sa(64,BigInt(a)))}
+function cb(a){var b=typeof a;if(a==null)return a;if(b==="bigint")return I(Sa(64,a));if(Wa(a))return b==="string"?bb(a):I(J(a)?a:ab(a))}function db(a){return a==null||typeof a==="string"?a:void 0}function eb(a,b,c,d){if(B(a))return a;if(!Array.isArray(a))return c?d&2?b[va]||(b[va]=fb(b)):new b:void 0;c=a[y]|0;d=c|d&32|d&2;d!==c&&(a[y]=d);return new b(a)}function fb(a){a=new a;A(a.j);return a}function gb(a,b,c){if(b){if(typeof a!=="string")throw Error();}else a=db(a)??(c?"":void 0);return a};function hb(a){return a};var ib={},jb=(()=>class extends Map{constructor(){super()}})();function kb(a){return a}function lb(a){if(a.v&2)throw Error("Cannot mutate an immutable Map");}
+var L=class extends jb{constructor(a,b,c=kb,d=kb){super();this.v=a[y]|0;this.u=b;this.G=c;this.R=this.u?mb:d;for(let e=0;e<a.length;e++){let f=a[e],g=c(f[0],!1,!0),h=f[1];b?h===void 0&&(h=null):h=d(f[1],!1,!0,void 0,void 0,this.v);super.set(g,h)}}L(a){return Ba(Array.from(super.entries(),a))}clear(){lb(this);super.clear()}delete(a){lb(this);return super.delete(this.G(a,!0,!1))}entries(){if(this.u){var a=super.keys();a=new Fa(a,nb,this)}else a=super.entries();return a}values(){if(this.u){var a=super.keys();
+a=new Fa(a,L.prototype.get,this)}else a=super.values();return a}forEach(a,b){this.u?super.forEach((c,d,e)=>{a.call(b,e.get(d),d,e)}):super.forEach(a,b)}set(a,b){lb(this);a=this.G(a,!0,!1);return a==null?this:b==null?(super.delete(a),this):super.set(a,this.R(b,!0,!0,this.u,!1,this.v))}has(a){return super.has(this.G(a,!1,!1))}get(a){a=this.G(a,!1,!1);var b=super.get(a);if(b!==void 0){var c=this.u;return c?(c=this.R(b,!1,!0,c,this.U,this.v),c!==b&&super.set(a,c),c):b}}[Symbol.iterator](){return this.entries()}};
+L.prototype.toJSON=void 0;function mb(a,b,c,d,e,f){a=eb(a,d,c,f);e&&(a=ob(a));return a}function nb(a){return[a,this.get(a)]}var pb;function qb(){return pb||=new L(A([]),void 0,void 0,void 0,ib)};function rb(a){var b=ca(w);return b?a[b]:void 0}function sb(a,b){for(let c in a)!isNaN(c)&&b(a,+c,a[c])}function tb(a){var b=new ub;sb(a,(c,d,e)=>{b[d]=[...e]});b.h=a.h;return b}var ub=class{};function vb(a,b){b<100||ua(xa,1)};function wb(a,b,c,d){var e=d!==void 0;d=!!d;var f=ca(w),g;!e&&f&&(g=a[f])&&sb(g,vb);f=[];var h=a.length;g=4294967295;var m=!1,n=!!(b&64),l=n?b&128?0:-1:void 0;if(!(b&1)){var p=h&&a[h-1];p!=null&&typeof p==="object"&&p.constructor===Object?(h--,g=h):p=void 0;!n||b&128||e||(m=!0,g=(xb??hb)(g-l,l,a,p,void 0)+l)}b=void 0;for(var r=0;r<h;r++){let q=a[r];if(q!=null&&(q=c(q,d))!=null)if(n&&r>=g){let t=r-l;(b??={})[t]=q}else f[r]=q}if(p)for(let q in p){h=p[q];if(h==null||(h=c(h,d))==null)continue;r=+q;let t;
+n&&!Number.isNaN(r)&&(t=r+l)<g?f[t]=h:(b??={})[q]=h}b&&(m?f.push(b):f[g]=b);e&&(c=ca(w))&&(a=rb(a))&&a instanceof ub&&(f[c]=tb(a));return f}function yb(a){a[0]=zb(a[0]);a[1]=zb(a[1]);return a}
+function zb(a){switch(typeof a){case "number":return Number.isFinite(a)?a:""+a;case "bigint":return Na(a)?Number(a):""+a;case "boolean":return a?1:0;case "object":if(Array.isArray(a)){var b=a[y]|0;return a.length===0&&b&1?void 0:wb(a,b,zb)}if(B(a))return Ab(a);if(a instanceof u){b=a.h;if(b==null)a="";else if(typeof b==="string")a=b;else{let c="",d=0,e=b.length-10240;for(;d<e;)c+=String.fromCharCode.apply(null,b.subarray(d,d+=10240));c+=String.fromCharCode.apply(null,d?b.subarray(d):b);b=btoa(c);a=
+a.h=b}return a}if(a instanceof L)return a=a.size!==0?a.L(yb):void 0,a;return}return a}var xb;function Ab(a){a=a.j;return wb(a,a[y]|0,zb)};var Bb,Cb;function Db(a){switch(typeof a){case "boolean":return Bb||=[0,void 0,!0];case "number":return a>0?void 0:a===0?Cb||=[0,void 0]:[-a,void 0];case "string":return[0,a];case "object":return a}}function Eb(a,b){return Fb(a,b[0],b[1])}
+function Fb(a,b,c,d=0){if(a==null){var e=32;c?(a=[c],e|=128):a=[];b&&(e=e&-16760833|(b&1023)<<14)}else{if(!Array.isArray(a))throw Error("narr");e=a[y]|0;if(ea&&1&e)throw Error("rfarr");2048&e&&!(2&e)&&Gb();if(e&256)throw Error("farr");if(e&64)return(e|d)!==e&&(a[y]=e|d),a;if(c&&(e|=128,c!==a[0]))throw Error("mid");a:{c=a;e|=64;var f=c.length;if(f){var g=f-1;let m=c[g];if(m!=null&&typeof m==="object"&&m.constructor===Object){b=e&128?0:-1;g-=b;if(g>=1024)throw Error("pvtlmt");for(var h in m)if(f=+h,
+f<g)c[f+b]=m[h],delete m[h];else break;e=e&-16760833|(g&1023)<<14;break a}}if(b){h=Math.max(b,f-(e&128?0:-1));if(h>1024)throw Error("spvt");e=e&-16760833|(h&1023)<<14}}}a[y]=e|64|d;return a}function Gb(){if(ea)throw Error("carr");ua(ya,5)};function Hb(a,b){if(typeof a!=="object")return a;if(Array.isArray(a)){var c=a[y]|0;return a.length===0&&c&1?void 0:Ib(a,c,b)}if(B(a))return Jb(a);if(a instanceof L){b=a.v;if(b&2)return a;if(!a.size)return;c=A(a.L());if(a.u)for(a=0;a<c.length;a++){let d=c[a],e=d[1];e==null||typeof e!=="object"?e=void 0:B(e)?e=Jb(e):Array.isArray(e)?e=Ib(e,e[y]|0,!!(b&32)):e=void 0;d[1]=e}return c}if(a instanceof u)return a}
+function Ib(a,b,c){if(b&2)return a;!c||4096&b||16&b?a=Kb(a,b,!1,c&&!(b&16)):(a[y]|=34,b&4&&Object.freeze(a));return a}function Lb(a,b,c){a=new a.constructor(b);c&&(a.h=F);a.l=F;return a}function Jb(a){var b=a.j,c=b[y]|0;return E(a,c)?a:Mb(a,b,c)?Lb(a,b):Kb(b,c)}function Kb(a,b,c,d){d??=!!(34&b);a=wb(a,b,Hb,d);d=32;c&&(d|=2);b=b&16769217|d;a[y]=b;return a}function ob(a){var b=a.j,c=b[y]|0;if(E(a,c)){var d;Mb(a,b,c)?d=Lb(a,b,!0):d=new a.constructor(Kb(b,c,!1));a=d}return a}
+function Nb(a){if(a.h!==F)return!1;var b=a.j;b=Kb(b,b[y]|0);b[y]|=2048;a.j=b;a.h=void 0;a.l=void 0;return!0}function Ob(a){if(!Nb(a)&&E(a,a.j[y]|0))throw Error();}function M(a,b){b===void 0&&(b=a[y]|0);b&32&&!(b&4096)&&(a[y]=b|4096)}function Mb(a,b,c){return c&2?!0:c&32&&!(c&4096)?(b[y]=c|2,a.h=F,!0):!1};function N(a,b,c,d){a=O(a.j,b,c,d);if(a!==null)return a}function Pb(a,b,c){return O(a,b,void 0,c)}function O(a,b,c,d){if(b===-1)return null;var e=b+(c?0:-1),f=a.length-1;if(!(f<1+(c?0:-1))){if(e>=f){var g=a[f];if(g!=null&&typeof g==="object"&&g.constructor===Object){c=g[b];var h=!0}else if(e===f)c=g;else return}else c=a[e];if(d&&c!=null){d=d(c);if(d==null)return d;if(!Object.is(d,c))return h?g[b]=d:a[e]=d,d}return c}}function Qb(a,b,c){Ob(a);a=a.j;P(a,a[y]|0,b,c)}
+function P(a,b,c,d,e){var f=c+(e?0:-1),g=a.length-1;if(g>=1+(e?0:-1)&&f>=g){let h=a[g];if(h!=null&&typeof h==="object"&&h.constructor===Object)return h[c]=d,b}if(f<=g)return a[f]=d,b;d!==void 0&&(g=(b??=a[y]|0)>>14&1023||536870912,c>=g?d!=null&&(a[g+(e?0:-1)]={[c]:d}):a[f]=d);return b}function Rb(a){a=O(a.j,2);return B(a)||Array.isArray(a)}
+function Sb(a,b,c,d,e,f,g,h){var m=b,n=Tb(b);n&&f===2&&(a=[...a],m=0,b=Ub(b,d),d=P(c,d,e,a),n=!1);n||(f===1||(f!==4?0:2&b||!(16&b)&&32&d)?(b|=!a.length||g&&!(4096&b)||32&d&&!(4096&b||16&b)?2:256,b!==m&&(a[y]=b),Object.freeze(a)):(h||(b|=16),b!==m&&(a[y]=b)));2&b||!(4096&b||16&b)||M(c,d);return a}function Vb(a,b,c){a=O(a,b,c);return Array.isArray(a)?a:z}function Tb(a){return!!(2&a)&&!!(4&a)||!!(256&a)}
+function Wb(a){var b=Xb;var c=a.j;var d=c[y]|0;var e=E(a,d);a:{!e&&Nb(a)&&(c=a.j,d=c[y]|0);var f=O(c,1);a=!1;if(f==null){if(e){c=qb();break a}f=[]}else if(f.constructor===L)if(f.v&2&&!e)f=f.L();else{c=f;break a}else Array.isArray(f)?a=!!((f[y]|0)&2):f=[];if(e){if(!f.length){c=qb();break a}a||(a=!0,A(f))}else if(a){a=!1;Ba(f);f=[...f];for(let g=0;g<f.length;g++){let h=f[g]=[...f[g]];Array.isArray(h[1])&&(h[1]=A(h[1]))}f=Ba(f)}!a&&d&32&&Ca(f);f=new L(f,b,gb,void 0);d=P(c,d,1,f);a||M(c,d);c=f}!e&&b&&
+(c.U=!0);return c}function Q(a,b,c,d){Ob(a);var e=a.j;P(e,e[y]|0,b,(d==="0"?Number(c)===0:c===d)?void 0:c);return a}function Yb(a,b,c,d){Ob(a);var e=a.j,f=e[y]|0;if(d==null){var g=Zb(e);if($b(g,e,f,c)===b)g.set(c,0);else return a}else{g=Zb(e);let h=$b(g,e,f,c);h!==b&&(h&&(f=P(e,f,h)),g.set(c,b))}P(e,f,b,d);return a}function R(a,b,c){return ac(a.j,b)===c?c:-1}function ac(a,b){return $b(Zb(a),a,void 0,b)}function Zb(a){return a[wa]??(a[wa]=new Map)}
+function $b(a,b,c,d){var e=a.get(d);if(e!=null)return e;e=0;for(let f=0;f<d.length;f++){let g=d[f];O(b,g)!=null&&(e!==0&&(c=P(b,c,e)),e=g)}a.set(d,e);return e}function bc(a,b,c){var d=a[y]|0,e=d&128?Ha:void 0,f=O(a,c,e);if(B(f)){if(!E(f))return Nb(f),f.j;var g=f.j}else Array.isArray(f)&&(g=f,d&2&&A(g));if(g){let h=g[y]|0;h&2&&(g=Kb(g,h))}g=Eb(g,b);g!==f&&P(a,d,c,g,e);return g}
+function cc(a,b,c,d){var e=!1;d=Pb(a,d,f=>{var g=eb(f,c,!1,b);e=g!==f&&g!=null;return g});if(d!=null)return e&&!E(d)&&M(a,b),d}function dc(a){var b=ec;a=a.j;return cc(a,a[y]|0,b,2)||b[va]||(b[va]=fb(b))}function fc(a,b,c){var d=a.j,e=d[y]|0;b=cc(d,e,b,c);if(b==null)return b;e=d[y]|0;if(!E(a,e)){let f=ob(b);f!==b&&(Nb(a)&&(d=a.j,e=d[y]|0),b=f,e=P(d,e,c,b),M(d,e))}return b}
+function hc(a,b,c,d,e,f,g,h){f=f&&f!==4?f!==1&&(a?E(a,c):2&c)?1:f:4;g=!!g||f===3;var m=!!h&&!(a?E(a,c):2&c);(f===2||m)&&a&&Nb(a)&&(b=a.j,c=b[y]|0);a=Vb(b,e);var n=a===z?7:a[y]|0,l=Da(n,c);if(h=!(4&l)){var p=a,r=c;let q=!!(2&l);q&&(r|=2);let t=!q,G=!0,C=0,D=0;for(;C<p.length;C++){let H=eb(p[C],d,!1,r);if(H instanceof d){if(!q){let x=E(H);t&&=!x;G&&=x}p[D++]=H}}D<C&&(p.length=D);l|=4;l=G?l&-4097:l|4096;l=t?l|8:l&-9}l!==n&&(a[y]=l,2&l&&Object.freeze(a));if(m&&!(8&l||!a.length&&(f===1||(f!==4?0:2&l||
+!(16&l)&&32&c)))){Tb(l)&&(a=[...a],l=Ub(l,c),c=P(b,c,e,a));d=a;m=l;for(n=0;n<d.length;n++)p=d[n],l=ob(p),p!==l&&(d[n]=l);m|=8;l=m=d.length?m|4096:m&-4097;a[y]=l}return a=Sb(a,l,b,c,e,f,h,g)}function ic(a,b,c){var d=a.j;return hc(a,d,d[y]|0,b,c,void 0,!1,!0)}function jc(a){a==null&&(a=void 0);return a}function kc(a,b,c){c=jc(c);Qb(a,b,c);c&&!E(c)&&M(a.j);return a}function lc(a,b,c){var d=S;c=jc(c);Yb(a,b,d,c);c&&!E(c)&&M(a.j);return a}function Ub(a,b){return a=(2&b?a|2:a&-3)&-273}
+function mc(a,b,c,d,e,f){Ob(a);var g=a.j;a=hc(a,g,g[y]|0,c,b,2,!0);if(f){if(typeof e!=="number"||e<0||e>a.length)throw Error();}else d=d!=null?d:new c;e!=void 0?a.splice(e,f,d):a.push(d);e=c=a===z?7:a[y]|0;(d=E(d))?(c&=-9,a.length===1&&(c&=-4097)):c|=4096;c!==e&&(a[y]=c);d||M(g)};var T=class{constructor(a,b,c){this.buffer=a;if(c&&!b)throw Error();this.h=b}};
+function nc(a,b){if(typeof a==="string")return new T(oa(a),b);if(Array.isArray(a))return new T(new Uint8Array(a),b);if(a.constructor===Uint8Array)return new T(a,!1);if(a.constructor===ArrayBuffer)return a=new Uint8Array(a),new T(a,!1);if(a.constructor===u)return pa(k),b=a.h,b=b==null||b!=null&&b instanceof Uint8Array?b:typeof b==="string"?oa(b):null,b=(b==null?b:a.h=b)||new Uint8Array(0),new T(b,!0,a);if(a instanceof Uint8Array)return a=a.constructor===Uint8Array?a:new Uint8Array(a.buffer,a.byteOffset,
+a.byteLength),new T(a,!1);throw Error();};function U(a){var b=a.l,c=a.h,d=b[c++],e=d&127;if(d&128&&(d=b[c++],e|=(d&127)<<7,d&128&&(d=b[c++],e|=(d&127)<<14,d&128&&(d=b[c++],e|=(d&127)<<21,d&128&&(d=b[c++],e|=d<<28,d&128&&b[c++]&128&&b[c++]&128&&b[c++]&128&&b[c++]&128&&b[c++]&128)))))throw Error();oc(a,c);return e}function oc(a,b){a.h=b;if(b>a.i)throw Error();}
+var pc=class{constructor(a,b,c,d){this.l=null;this.o=!1;this.h=this.i=this.m=0;this.init(a,b,c,d)}init(a,b,c,{J:d=!1,M:e=!1}={}){this.J=d;this.M=e;a&&(a=nc(a,this.M),this.l=a.buffer,this.o=a.h,this.m=b||0,this.i=c!==void 0?this.m+c:this.l.length,this.h=this.m)}clear(){this.l=null;this.o=!1;this.h=this.i=this.m=0;this.J=!1}},qc=[];var V=0;function rc(a,b,c,d){if(sc.length){let e=sc.pop();tc(e,d);e.h.init(a,b,c,d);return e}return new uc(a,b,c,d)}function tc(a,{N:b=!1}={}){a.N=b}function vc(a){a.h.clear();a.l=-1;a.i=-1;sc.length<100&&sc.push(a)}function wc(a){var b=a.h;if(b.h==b.i)return!1;a.m=a.h.h;var c=U(a.h)>>>0;b=c>>>3;c&=7;if(!(c>=0&&c<=5))throw Error();if(b<1)throw Error();a.l=b;a.i=c;return!0}
+function xc(a){try{switch(a.i){case 0:if(a.i!=0)xc(a);else a:{var b=a.h;let h=b.h;a=h+10;let m=b.l;for(;h<a;)if((m[h++]&128)===0){oc(b,h);break a}throw Error();}break;case 1:var c=a.h;oc(c,c.h+8);break;case 2:if(a.i!=2)xc(a);else{var d=U(a.h)>>>0,e=a.h;oc(e,e.h+d)}break;case 5:var f=a.h;oc(f,f.h+4);break;case 3:yc();let g=a.l;try{do{if(!wc(a))throw Error();if(a.i==4){if(a.l!=g)throw Error();break}xc(a)}while(1)}catch(h){if(h instanceof RangeError)throw new SyntaxError;throw h;}finally{V>0&&V--}break;
+default:throw Error();}}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}}function yc(){if(V>=100)throw new SyntaxError;V++}function zc(a,b,c){var d=a.h.i,e=U(a.h)>>>0;e=a.h.h+e;var f=e-d;f<=0&&(a.h.i=e,c(b,a,void 0,void 0,void 0),f=e-a.h.h);if(f)throw Error();a.h.h=e;a.h.i=d}var uc=class{constructor(a,b,c,d){if(qc.length){let e=qc.pop();e.init(a,b,c,d);a=e}else a=new pc(a,b,c,d);this.h=a;this.m=this.h.h;this.i=this.l=-1;tc(this,d)}},sc=[];function Ac(){var a=class{constructor(){throw Error();}};Object.setPrototypeOf(a,a.prototype);return a}var Bc=Ac(),Cc=Ac();function Dc(a){return JSON.stringify(Ab(a))}var W=class{constructor(a){this.j=Fb(a,void 0,void 0,2048)}toJSON(){return Ab(this)}};W.prototype[za]=Ea;W.prototype.toString=function(){return this.j.toString()};var Ec=class{constructor(a,b){this.h=a;a=ca(Bc);this.i=!!a&&b===a||!1}},Fc=new Ec(function(a,b,c,d,e){if(a.i!==2)return!1;zc(a,bc(b,d,c),e);return!0},Bc),Gc=new Ec(function(a,b,c,d,e){if(a.i!==2)return!1;zc(a,bc(b,d,c),e);return!0},Bc),Hc=Symbol(),Ic=Symbol(),Jc=Symbol(),Kc,Lc;
+function Mc(a){var b=Nc,c=Oc,d=a[Hc];if(d)return d;d={};d.T=a;d.K=Db(a[0]);var e=a[1],f=1;e&&e.constructor===Object&&(d.extensions=e,e=a[++f],typeof e==="function"&&e.length>0&&(d.Y=!0,Kc??=e,Lc??=a[f+1],e=a[f+=2]));for(var g={};e&&Array.isArray(e)&&e.length&&typeof e[0]==="number"&&e[0]>0;){for(var h=0;h<e.length;h++)g[e[h]]=e;e=a[++f]}for(h=1;e!==void 0;){typeof e==="number"&&(h+=e,e=a[++f]);let l;var m=void 0;e instanceof Ec?l=e:(l=Fc,f--);if(l?.i){e=a[++f];m=a;var n=f;typeof e==="function"&&(e=
+e(),m[n]=e);m=e}e=a[++f];n=h+1;typeof e==="number"&&e<0&&(n-=e,e=a[++f]);for(;h<n;h++){let p=g[h];m?c(d,h,l,m,p):b(d,h,l,p)}}return a[Hc]=d};function Nc(a,b,c,d){var e=c.h;a[b]=d?(f,g,h)=>e(f,g,h,d):e}function Oc(a,b,c,d,e){var f=c.h,g,h;a[b]=(m,n,l)=>f(m,n,l,h||=Mc(d).K,g||=Pc(d),e)}
+function Pc(a){var b=a[Ic];if(b!=null)return b;var c=Mc(a);b=c.Y?(d,e)=>Kc(d,e,c):(d,e)=>{a:{yc();try{for(;wc(e)&&e.i!=4;){let G=e.l,C=c[G];if(C==null){let D=c.extensions;if(D){let H=D[G];if(H){let x=Qc(H);x!=null&&(C=c[G]=x)}}}if(C==null||!C(e,d,G)){var f=e;let D=f.m;xc(f);if(f.N)var g=void 0;else{let H=f.h.h-D;f.h.h=D;c:{var h=f.h;f=H;if(f==0){g=qa||=new u(null,k);break c}if(f<0)throw Error();let x=h.h;var m=x+f;if(m>h.i)throw Error();h.h=m;if(h.J&&h.o)var n=h.l.subarray(x,x+f);else{var l=h.l;m=
+x;f=x+f;n=m===f?new Uint8Array(0):l.slice(m,f)}f=n;g=f.length==0?qa||=new u(null,k):new u(f,k)}}f=void 0;m=d;var p=G,r=g;r&&((f=m[w]??(m[w]=new ub))[p]??(f[p]=[])).push(r)}}let t=rb(d);t&&(t.h=c.T[Jc]);var q=!0;break a}catch(t){if(t instanceof RangeError)throw new SyntaxError;throw t;}finally{V>0&&V--}q=void 0}return q};a[Ic]=b;a[Jc]=Rc.bind(a);return b}
+function Rc(a,b,c,d){var e=this[Hc],f=this[Ic],g=Eb(void 0,e.K),h=rb(a);if(h){var m=!1,n=e.extensions;if(n){e=(l,p,r)=>{if(r.length!==0)if(n[p])for(let q of r){l=rc(q);try{m=!0,f(g,l)}finally{vc(l)}}else d?.(a,p,r)};if(b==null)sb(h,e);else if(h!=null){let l=h[b];l&&e(h,b,l)}if(m){let l=a[y]|0;if(l&2&&l&2048&&!c?.da)throw Error();let p=l&128?Ha:void 0,r=(q,t)=>{if(O(a,q,p)!=null)switch(c?.ca){case 1:return;default:throw Error();}t!=null&&(l=P(a,l,q,t,p));delete h[q]};b==null?Ga(g,g[y]|0,(q,t)=>{r(q,
+t)}):r(b,O(g,b,p))}}}}function Qc(a){a=Array.isArray(a)?a[0]instanceof Ec?a:[Gc,a]:[a,void 0];var b=a[0].h;if(a=a[1]){let c=Pc(a),d=Mc(a).K;return(e,f,g)=>b(e,f,g,d,c)}return b};function Sc(a){return b=>{if(b==null||b=="")b=new a;else{b=JSON.parse(b);if(!Array.isArray(b))throw Error("dnarr");b=new a(Ca(b))}return b}};function Tc(a){var b=new Uc,c=Wb(b);for(let d in a){let e=a[d];e!==void 0&&c.set(d,Vc(e))}return b}function Wc(a){var b={};Wb(a).forEach(function(c,d){b[d]=Xc(c)});return b}var Uc=class extends W{},Yc=Sc(Uc);
+function Vc(a){var b=new Xb;switch(ba(a)){case "string":if(a!=null&&typeof a!=="string")throw Error();return Yb(b,3,S,a);case "number":if(a!=null&&typeof a!=="number")throw Error(`Value of float/double field must be a number, found ${typeof a}: ${a}`);return Yb(b,2,S,a);case "boolean":if(a!=null&&typeof a!=="boolean")throw Error(`Expected boolean but got ${ba(a)}: ${a}`);return Yb(b,4,S,a);case "null":return Yb(b,1,S,Xa(0));case "array":let e=new Zc;for(let f=0;f<a.length;f++){var c=e,d=Vc(a[f]);
+mc(c,1,Xb,d)}return lc(b,6,e);case "object":return a=Tc(a),lc(b,5,a);default:throw Error("Unexpected struct type.");}}
+function Xc(a){switch(ac(a.j,S)){case 1:return null;case 2:var b=R(a,S,2);return N(a,b,void 0,Ua)??0;case 3:return b=R(a,S,3),db(N(a,b))??"";case 4:return b=R(a,S,4),a=N(a,b),(a==null||typeof a==="boolean"?a:typeof a==="number"?!!a:void 0)??!1;case 5:return Wc(fc(a,Uc,R(a,S,5)));case 6:b=fc(a,Zc,R(a,S,6));a=[];b=ic(b,Xb,1);for(let c=0;c<b.length;c++)a[c]=Xc(b[c]);return a;default:throw Error("Unexpected struct type");}}var Xb=class extends W{},Zc=class extends W{},S=[1,2,3,4,5,6];var $c=class extends W{getAppState(){return fc(this,Uc,1)}setAppState(a){return kc(this,1,a)}};function ad(a){var b=Number;var c=N(a,1,void 0,cb),d=typeof c;c!=null&&(d==="bigint"?c=String(Sa(64,c)):Wa(c)?d==="string"?(d=Ta(Number(c)),J(d)?c=String(d):(d=c.indexOf("."),d!==-1&&(c=c.substring(0,d)),d=c.length,(c[0]==="-"?d<20||d===20&&c<="-9223372036854775808":d<19||d===19&&c<="9223372036854775807")||(c.length<16?c=Oa(Number(c),Ra):(c=BigInt(c),c=Ra.call(void 0,Number(c&BigInt(4294967295))>>>0,Number(c>>BigInt(32)&BigInt(4294967295))))))):(c=Ta(c),c=J(c)?c:Oa(c,Pa)):c=void 0);b=b(c??"0");a=
+$a(N(a,2))??0;return new Date(b*1E3+a/1E6)}function bd(a,b){Number.isFinite(b)||(b=0);var c=Math.floor(b/1E3);if(c!=null)a:{if(!Wa(c))throw ta("int64");switch(typeof c){case "string":c=bb(c);break a;case "bigint":c=I(Sa(64,c));break a;default:c=I(J(c)?c:ab(c))}}a=Q(a,1,c,"0");Q(a,2,Za((b%1E3+1E3)%1E3*1E6),0)}var ec=class extends W{};var cd=class extends W{i(){return Ya(N(this,1))??0}};var dd=class extends W{};function ed(a){return ic(a,dd,4)}function fd(a){var b=new gd;Ob(b);var c=b.j,d=c[y]|0;if(a==null)P(c,d,4);else{var e=a===z?7:a[y]|0,f=e,g=Tb(e),h=g||Object.isFrozen(a),m=!0,n=!0;for(let p=0;p<a.length;p++){var l=a[p];g||(l=E(l),m&&=!l,n&&=l)}g||(e=m?13:5,e=n?e&-4097:e|4096);h&&e===f||(a=[...a],f=0,e=Ub(e,d));e!==f&&(a[y]=e);d=P(c,d,4,a);2&e||!(4096&e||16&e)||M(c,d)}return b}var gd=class extends W{setScheduledNotificationConfigs(a,b){mc(this,4,dd,b,a,1);return this}},hd=Sc(gd),id=[1,2,3,6];function jd(a){a=a.j;var b=a[y]|0,c=Vb(a,1),d=c===z?7:c[y]|0,e=Da(d,b),f=!(4&e);if(f){let g=0,h=0;for(;g<c.length;g++){let m=Ya(c[g]);m!=null&&(c[h++]=m)}h<g&&(c.length=h);e=(e|4)&-513;e&=-1025;e&=-4097}e!==d&&(c[y]=e,2&e&&Object.freeze(c));return c=Sb(c,e,a,b,1,4,f,!1)}var kd=class extends W{};var ld=function(a,b){return(c,d)=>{a:{let f={M:!0};d&&Object.assign(f,d);c=rc(c,void 0,void 0,f);try{let g=new a,h=g.j;Pc(b)(h,c);var e=g;break a}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}finally{vc(c)}e=void 0}return e}}(kd,[0,new Ec(function(a,b,c){if(a.i!==0&&a.i!==2)return!1;var d=b[y]|0;if(d&2)throw Error();var e=d&128?Ha:void 0,f=Vb(b,c,e),g=f===z?7:f[y]|0,h=Da(g,d);if(2&h||Tb(h)||16&h)h===g||Tb(h)||(f[y]=h),f=[...f],g=0,h=Ub(h,d),P(b,d,c,f,e);h&=-13;h!==g&&(f[y]=h);
+b=f;if(a.i==2)for(c=U(a.h)>>>0,c=a.h.h+c;a.h.h<c;)b.push(U(a.h));else b.push(U(a.h));return!0},Cc)]);/*
+ Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+     http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+var md=class extends Error{constructor(a){super(a?`${a.length} errors occurred during unsubscription:
+${a.map((b,c)=>`${c+1}) ${b.toString()}`).join("\n  ")}`:"");this.h=a;Object.setPrototypeOf(this,new.target.prototype);this.name="UnsubscriptionError"}};function nd(a,b){a&&(b=a.indexOf(b),0<=b&&a.splice(b,1))};function X(a){return typeof a==="function"};var Y=class{constructor(a){this.D=a;this.closed=!1;this.l=this.i=null}unsubscribe(){if(!this.closed){this.closed=!0;let c=this.i;if(Array.isArray(c))for(var a of c)a.remove(this);else c?.remove(this);a=this.D;if(X(a))try{a()}catch(e){var b=e instanceof md?e.h:[e]}let d=this.l;if(d){this.l=null;for(let e of d)try{X(e)?e():e.unsubscribe()}catch(f){b=b??[],f instanceof md?b=[...b,...f.h]:b.push(f)}}if(b)throw new md(b);}}add(a){if(a&&a!==this)if(this.closed)X(a)?a():a.unsubscribe();else{if(a instanceof
+Y){if(a.closed||a.H(this))return;a.m(this)}(this.l=this.l??[]).push(a)}}H(a){var b=this.i;return b===a||Array.isArray(b)&&b.includes(a)}m(a){var b=this.i;this.i=Array.isArray(b)?(b.push(a),b):b?[b,a]:a}C(a){var b=this.i;b===a?this.i=null:Array.isArray(b)&&nd(b,a)}remove(a){var b=this.l;b&&nd(b,a);a instanceof Y&&a.C(this)}},od=Y,pd=new Y;pd.closed=!0;od.h=pd;function qd(a){return a instanceof Y||a&&"closed"in a&&X(a.remove)&&X(a.add)&&X(a.unsubscribe)};function rd(a){setTimeout(()=>{throw a;})};var ud=class extends Y{static create(a,b,c){return new sd(a,b,c)}constructor(){super();this.h=!1;this.destination=new td({next:void 0});qd()&&(void 0).add(this)}next(a){this.h||this.I(a)}error(a){this.h||(this.h=!0,this.B(a))}complete(){this.h||(this.h=!0,this.o())}unsubscribe(){this.closed||(this.h=!0,super.unsubscribe())}I(a){this.destination.next(a)}B(a){this.destination.error(a);this.unsubscribe()}o(){this.destination.complete();this.unsubscribe()}};
+class td{constructor(a){this.h=a}next(a){var b=this.h;if(b.next)try{b.next(a)}catch(c){rd(c)}}error(a){var b=this.h;if(b.error)try{b.error(a)}catch(c){rd(c)}else rd(a)}complete(){var a=this.h;if(a.complete)try{a.complete()}catch(b){rd(b)}}}var sd=class extends ud{constructor(a,b,c){super();var d;X(a)||!a?d={next:a??void 0,error:b??void 0,complete:c??void 0}:d=a;this.destination=new td(d)}};var vd=typeof Symbol==="function"&&Symbol.observable||"@@observable";var wd=class{constructor(a){a&&(this.i=a)}subscribe(a,b,c){a=a&&a instanceof ud||a&&X(a.next)&&X(a.error)&&X(a.complete)&&qd(a)?a:new sd(a,b,c);b=this.aa;c=this.source;a.add(b?b.call(a,c):c?this.i(a):this.o(a));return a}o(a){try{return this.i(a)}catch(b){a.error(b)}}forEach(a,b){b=b??void 0??Promise;return new b((c,d)=>{var e=this.subscribe(f=>{try{a(f)}catch(g){d(g),e?.unsubscribe()}},d,c)})}i(a){return this.source?.subscribe(a)}[vd](){return this}};wd.create=a=>new wd(a);var xd=class extends Error{constructor(){super("object unsubscribed");Object.setPrototypeOf(this,new.target.prototype);this.name="ObjectUnsubscribedError"}};var yd=class extends wd{constructor(){super();this.m=[];this.B=this.h=this.closed=!1;this.D=null}l(){if(this.closed)throw new xd;}next(a){this.l();if(!this.h){let b=this.m.slice();for(let c of b)c.next(a)}}error(a){this.l();if(!this.h){this.B=this.h=!0;this.D=a;let b=this.m;for(;b.length;)b.shift().error(a)}}complete(){this.l();if(!this.h){this.h=!0;let a=this.m;for(;a.length;)a.shift().complete()}}unsubscribe(){this.h=this.closed=!0;this.m=null}o(a){this.l();return super.o(a)}i(a){this.l();this.I(a);
+return this.C(a)}C(a){var b=this.h,c=this.m;return this.B||b?Y.h:(c.push(a),new Y(()=>nd(this.m,a)))}I(a){var b=this.D,c=this.h;this.B?a.error(b):c&&a.complete()}};yd.create=(a,b)=>new zd(a,b);var zd=class extends yd{constructor(a,b){super();this.destination=a;this.source=b}next(a){this.destination?.next?.(a)}error(a){this.destination?.error?.(a)}complete(){this.destination?.complete?.()}i(a){return this.source?.subscribe(a)??Y.h}};function Ad(a){var b=a.H;a=a.buffer;b<Infinity&&b<a.length&&a.splice(0,a.length-b)}var Bd=class extends yd{constructor(){super();this.H=1;this.buffer=[];this.H=1}next(a){var b=this.buffer;this.h||b.push(a);Ad(this);super.next(a)}i(a){this.l();Ad(this);var b=this.C(a),c=this.buffer.slice();for(let d=0;d<c.length&&!a.closed;d+=1)a.next(c[d]);this.I(a);return b}};function Cd(a,b,c,d){var e=setTimeout(()=>{d(Error(`callModel timed out after 60000ms for request ID: ${b}`));a.F.delete(b)},6E4);a.F.set(b,{V:c,Z:e})}
+function Dd(a){window.addEventListener("message",b=>{if(b.source===window.parent){var c=b.data;b=c.action;c=c.payload;if(b==="ThemeChange"&&c&&(c==="light"||c==="dark"))a.P.next(c);else if(b==="AppDataChange"&&c)a.S?.next(c);else if(b==="RenderingModeChange"&&c&&(c==="embedded"||c==="standalone"))a.O.next(c);else if(b==="CallModelResponse"&&c){a:{try{var d=JSON.parse(c);if(!d||typeof d!=="object"){var e=null;break a}let f=d.requestId,g=d.text,h=d.isFinal;e=f&&typeof f==="string"&&g&&typeof g==="string"&&
+typeof h==="boolean"?{requestId:f,text:g,isFinal:h}:null;break a}catch(f){e=null;break a}e=void 0}if(e){if(d=a.F.get(e.requestId))d.V(e.text,e.isFinal),e.isFinal&&(clearTimeout(d.Z),a.F.delete(e.requestId))}else console.error("Failed to parse call model response: ",c)}}})}
+function Z(a,b,c,d,e,f){return new Promise((g,h)=>{var m=setTimeout(()=>{window.removeEventListener("message",n);h(Error(e))},d),n=l=>{l.source===window.parent&&l.data.action===c&&(clearTimeout(m),window.removeEventListener("message",n),g(l.data.payload||null))};window.addEventListener("message",n);a.sendMessage(b,f)})}
+function Ed(a){var b=hd(a);a={};var c=fc(b,$c,R(b,id,3))?.getAppState();c&&(a.appState=Wc(c));(b=ed(b))&&b.length>0&&(a.scheduledNotificationConfigs=b.map(d=>{var e={type:Fd(Ya(N(d,3))??0)};$a(N(d,1))!=null&&(e.intervalMinutes=$a(N(d,1))??0);Rb(d)&&(e.createTime=ad(dc(d)));return e}));return a}
+function Gd(a){return(a=ed(hd(a)))&&a.length!==0?{scheduledNotificationConfigs:a.map(b=>{var c={type:Fd(Ya(N(b,3))??0)};$a(N(b,1))!=null&&(c.intervalMinutes=$a(N(b,1))??0);Rb(b)&&(c.createTime=ad(dc(b)));c.schedulingStatus=Hd(fc(b,cd,4)?.i());return c})}:{scheduledNotificationConfigs:[]}}
+class Id{constructor(){this.A=Jd();this.API_VERSION="1.0";this.P=new yd;this.O=new Bd;this.F=new Map;this.X=(b,c,d,e,f)=>{this.notifyAppError(typeof b==="string"?b:f?.message||"Script execution error");return!0};this.W=b=>{b=b.reason;this.notifyAppError(typeof b==="string"?b:b?.message||"Unhandled promise rejection")};this.clientType="notebooklm-web";Dd(this);var a=jd(this.A);a.includes(10)&&(window.onerror=this.X,window.addEventListener("unhandledrejection",this.W));a.includes(6)&&a.includes(2)&&
+(this.openArtifactCustomizationDialogWithInitialPrompt=b=>{b=JSON.stringify(b);this.sendMessage("OpenArtifactCustomizationDialogWithInitialPrompt",b)});a.includes(7)&&(this.updateAppData=async(b,c)=>{try{this.sendMessage("UpdateAppData",JSON.stringify({appData:b,etag:c}))}catch(d){throw Error(`Failed to update app data: ${d}`);}});if(a.includes(8)){let b=new yd;this.addAppDataListener=c=>{b.subscribe(c)};this.S=b}a.includes(3)&&(this.askQuestion=b=>{this.sendMessage("AskQuestion",b)});a.includes(25)&&
+(this.dispatchStreamzEvent=b=>{this.sendMessage("DispatchStreamzEvent",JSON.stringify(b))});a.includes(9)&&(this.setScheduledNotificationConfigs=async b=>{try{let c=b.map(e=>{var f=new dd;f=Q(f,3,Xa(Kd(e.type)),0);e.intervalMinutes!=null&&Qb(f,1,Za(e.intervalMinutes));if(e.schedulingStatus!=null){var g=new cd;g=Q(g,1,Xa(Ld(e.schedulingStatus)),0);kc(f,4,g)}e.createTime!=null&&(g=new ec,bd(g,e.createTime.getTime()),kc(f,2,g));return f}),d=Dc(fd(c));this.sendMessage("SetScheduledNotificationConfigs",
+d)}catch(c){throw c instanceof Error?c:Error(`Error serializing configs: ${c}`);}},this.getArtifactUserState=async()=>{var b=await Z(this,"GetArtifactUserState","GetArtifactUserStateResponse",5E3,"getArtifactUserState timed out after 5000ms");if(b)try{return Ed(b)}catch(c){throw c instanceof Error?c:Error(String(c));}return null});a.includes(11)&&(this.updateScheduledNotificationConfig=async b=>{try{var c=new dd;var d=Q(c,3,Xa(Kd(b.type)),0);b.intervalMinutes!=null&&Qb(d,1,Za(b.intervalMinutes));
+if(b.schedulingStatus!=null){var e=new cd;var f=Q(e,1,Xa(Ld(b.schedulingStatus)),0);kc(d,4,f)}if(b.createTime!=null){let h=new ec;bd(h,b.createTime.getTime());kc(d,2,h)}let g=Dc(d);this.sendMessage("UpdateScheduledNotificationConfig",g)}catch(g){throw g instanceof Error?g:Error(`Error serializing config: ${g}`);}},this.listScheduledNotificationConfigs=async b=>{if(b=await Z(this,"ListScheduledNotificationConfigs","ListScheduledNotificationConfigsResponse",5E3,"listScheduledNotificationConfigs timed out after 5000ms",
+b))try{return Gd(b).scheduledNotificationConfigs??[]}catch(c){throw c instanceof Error?c:Error(String(c));}return[]});a.includes(12)&&(this.getSessionIntent=()=>Z(this,"GetSessionIntent","GetSessionIntentResponse",5E3,"getSessionIntent timed out after 5000ms"));a.includes(13)&&(this.checkNotificationPreference=async b=>{if(b==="unspecified")throw Error("Cannot check notification preference for UNKNOWN notification type.");return await Z(this,"CheckNotificationPreference","CheckNotificationPreferenceResponse",
+15E3,"checkNotificationPreference timed out after 15000ms",b)==="NOTIFICATION_ENABLED"},this.getNotificationPreferenceStatus=async b=>{if(b==="unspecified")throw Error("Cannot get notification preference status for UNKNOWN notification type.");return await Z(this,"GetNotificationPreferenceStatus","GetNotificationPreferenceStatusResponse",15E3,"getNotificationPreferenceStatus timed out after 15000ms",b)==="NOTIFICATION_ENABLED"});a.includes(14)&&(this.callModel=async(b,c)=>new Promise((d,e)=>{var f=
+crypto?.randomUUID?.()||Math.random().toString(36).substring(2),g=0;Cd(this,f,(h,m)=>{if(c&&h){let n=h.slice(g);g=h.length;n&&c(n)}m&&d(h||"")},e);this.sendMessage("CallModel",JSON.stringify({prompt:b,requestId:f}))}))}sendMessage(a,b){window.parent.postMessage({version:this.API_VERSION,action:a,payload:b??""},"*")}hasCapability(a){return a!==0&&jd(this.A).includes(a)}addThemeChangeListener(a,b){this.P.subscribe(a);b&&this.sendMessage("GetTheme","")}addRenderingModeChangeListener(a){this.O.subscribe(a)}notifyAppReady(){jd(this.A).includes(4)&&
+this.sendMessage("AppReady")}notifyAppError(a){jd(this.A).includes(10)&&this.sendMessage("AppError",a)}setAppState(a){try{let b=Tc(a);if(!b)return Promise.reject(Error("Failed to convert state to Struct"));let c=Dc(b);this.sendMessage("SetAppState",c);return Promise.resolve()}catch(b){return Promise.reject(b instanceof Error?b:Error(`Error serializing app state: ${b}`))}}async getAppState(){var a=await Z(this,"GetAppState","GetAppStateResponse",5E3,"getAppState timed out after 5000ms");if(a)try{return Wc(Yc(a))}catch(b){throw b instanceof
+Error?b:Error(String(b));}return null}triggerFileDownload(a){a=JSON.stringify(a);this.sendMessage("TriggerFileDownload",a)}dispatchLogEvent(a){jd(this.A).includes(1)&&this.sendMessage("DispatchLogEvent",a)}}function Kd(a){switch(a){case "study_reminder":return 1;case "fsrs_review_reminder":return 2;default:return 0}}function Fd(a){switch(a){case 1:return"study_reminder";case 2:return"fsrs_review_reminder";default:return"unspecified"}}
+function Hd(a){switch(a){case 1:return"pending";case 2:return"scheduled";case 3:return"failed";case 4:return"disabled";default:return"unspecified"}}function Ld(a){switch(a){case "pending":return 1;case "scheduled":return 2;case "failed":return 3;case "disabled":return 4;default:return 0}}
+function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.getAttribute("data-api-capabilities");if(!a)return new kd;try{let b=atob(a),c=new Uint8Array(b.length);for(a=0;a<b.length;a++)c[a]=b.charCodeAt(a);if(c)return ld(c)}catch(b){console.error("Failed to decode client capabilities:",b)}return new kd};window.notebookAppApi=new class extends Id{};}).call(this);</script>
+  <script>
+    // === SECTION: 狀態與資料定義 ===
+    let capturedSourceCode = '';
+    let activeModule = '1';
+    let activeMechTab = '2a';
+    let activeCodeSection = 'all';
+    const simState = {
+      bpm: 72,
+      flowRate: 1.0,
+      cutaway: false,
+      showFlow: true,
+      showValves: true,
+      showConduction: true,
+      showCoronary: true,
+      showLabels: true,
+      autoRotate: false,
+      cameraPreset: 'anterior',
+      selectedPart: 'lv',
+      diskTension: 100,
+      gapBlocked: false,
+      hypocalcemia: false,
+      messengerMode: 'endocrine',
+      hormoneConc: 50,
+      soundEnabled: false,
+      quizAnswers: {}
+    };
+    const ANATOMY_DATA = {
+      lv: {
+        name: `左心室 (Left Ventricle)`,
+        en: `LV · 厚壁體循環高壓幫浦`,
+        chip: `含氧血 · 120/8 mmHg`,
+        chipClass: `oxy`,
+        cam: `cutaway`,
+        desc: `心肌壁厚度約為右心室的 3 倍，負責將肺靜脈回流的充氧血經主動脈瓣高壓泵出至全身動脈，維持全身血壓與組織灌流。`
+      },
+      rv: {
+        name: `右心室 (Right Ventricle)`,
+        en: `RV · 新月形肺循環幫浦`,
+        chip: `缺氧血 · 25/4 mmHg`,
+        chipClass: `deoxy`,
+        cam: `right`,
+        desc: `包裹於心臟前方偏右，壁厚較薄（約左心室三分之一），僅需較低壓力即可將缺氧血經肺動脈瓣送往肺部進行氣體交換。`
+      },
+      la: {
+        name: `左心房 (Left Atrium)`,
+        en: `LA · 肺靜脈回流接收室`,
+        chip: `含氧血 · 8–12 mmHg`,
+        chipClass: `oxy`,
+        cam: `left`,
+        desc: `位於心臟後上方，接收來自左右肺的四條肺靜脈充氧血，並在心房收縮期經二尖瓣將血液推入左心室。`
+      },
+      ra: {
+        name: `右心房 (Right Atrium)`,
+        en: `RA · 竇房結所在與靜脈匯流`,
+        chip: `缺氧血 · 2–6 mmHg`,
+        chipClass: `deoxy`,
+        cam: `right`,
+        desc: `接收上腔靜脈與下腔靜脈全身回流的缺氧血；其上壁內嵌有心臟天然節律點「竇房結 (SA Node)」。`
+      },
+      aorta: {
+        name: `主動脈與主動脈弓 (Aorta)`,
+        en: `Ascending & Arch of Aorta`,
+        chip: `體循環主幹 · 120/80 mmHg`,
+        chipClass: `oxy`,
+        cam: `anterior`,
+        desc: `人體最大動脈，具高度彈性纖維可緩衝左心室射血壓力（風箱效應），上方分出頭臂動脈幹、左總頸動脈與左鎖骨下動脈供應腦部與上肢。`
+      },
+      pa: {
+        name: `肺動脈幹 (Pulmonary Trunk)`,
+        en: `PA · 輸送缺氧血至雙肺`,
+        chip: `缺氧動脈血 · 25/10 mmHg`,
+        chipClass: `deoxy`,
+        cam: `anterior`,
+        desc: `自右心室流出後向上分叉為左、右肺動脈，是成人體內少數輸送「缺氧血」的動脈血管。`
+      },
+      vc: {
+        name: `上 / 下腔靜脈 (Vena Cava)`,
+        en: `SVC & IVC · 體循環靜脈回流`,
+        chip: `缺氧血 · 低壓回流`,
+        chipClass: `deoxy`,
+        cam: `right`,
+        desc: `上腔靜脈收集頭頸上肢靜脈血，下腔靜脈收集軀幹與下肢靜脈血，雙雙匯入右心房完成體循環。`
+      },
+      valves: {
+        name: `心臟四大瓣膜 (Heart Valves)`,
+        en: `Tricuspid · Pulmonary · Mitral · Aortic`,
+        chip: `單向防逆流閥門`,
+        chipClass: `amber`,
+        cam: `valves`,
+        desc: `由房室瓣（三尖瓣、二尖瓣，具腱索與乳頭肌防翻轉）與半月瓣（肺動脈瓣、主動脈瓣）組成。瓣膜關閉瞬間的震動即產生第一心音 (S1) 與第二心音 (S2)。`
+      },
+      coronary: {
+        name: `冠狀動脈系統 (Coronary Arteries)`,
+        en: `LAD · LCx · RCA`,
+        chip: `心肌自身供氧血管`,
+        chipClass: `oxy`,
+        cam: `coronary`,
+        desc: `發源自升主動脈根部，分支沿心室間溝與冠狀溝包覆心臟表面。心臟雖充滿血液，心肌細胞仍必須依賴冠狀動脈在「舒張期」獲得氧氣與養分。`
+      },
+      conduction: {
+        name: `電氣傳導系統 (Conduction System)`,
+        en: `SA Node → AV Node → His → Purkinje`,
+        chip: `自律性電訊號`,
+        chipClass: `amber`,
+        cam: `cutaway`,
+        desc: `由特化心肌細胞組成：竇房結發起去極化 → 房室結短暫延遲（讓心房先排空） → 希氏束與左右束支 → 浦金氏纖維迅速激發心室由心尖向上收縮。`
+      }
+    };
+    const HIERARCHY_INFO = {
+      cell: `<strong style="color:var(--on-surface);">1. 細胞 (Cell)：</strong>最簡單且仍保持生命功能特質的構造單位。心臟內經細胞分化形成具收縮力的單核「心肌細胞」及具自律放電特性的「節律細胞」。`,
+      tissue: `<strong style="color:var(--on-surface);">2. 組織 (Tissue)：</strong>包含人體四大基本組織：心壁主體的<strong>肌肉組織</strong>、調節心跳的<strong>神經組織</strong>、血管內襯的<strong>表皮組織</strong>，以及支撐瓣膜與血液本身所屬的<strong>結締組織</strong>。`,
+      organ: `<strong style="color:var(--on-surface);">3. 器官 (Organ)：</strong>由上述四種組織精密組裝成「心臟」與「動脈/靜脈/微血管」，心室壁以層狀排列心肌包圍腔室以產生泵壓。`,
+      system: `<strong style="color:var(--on-surface);">4. 器官系統 (Organ System)：</strong>心臟與全身血管共同組成「心臟血管系統」，串聯肺循環與體循環，運送氧氣、養分與內分泌荷爾蒙以維持體內恆定。`
+    };
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        q: `1. 為何左心室的心肌壁厚度約為右心室的 3 倍？`,
+        opts: [
+          `左心室必須產生高壓（約 120 mmHg）將血液泵往全身體循環`,
+          `左心室需要容納比右心室多 3 倍的血液量`,
+          `左心室輸送的是缺氧血，黏滯度較高`,
+          `左心室缺少二尖瓣保護，需要更厚的肌肉防止逆流`
+        ],
+        ans: 0,
+        explain: `兩心室每分鐘泵出的心輸出量相同，但體循環阻力遠大於肺循環，因此左心室需更厚的心肌產生高壓。`
+      },
+      {
+        id: `q2`,
+        q: `2. 心肌細胞間盤 (Intercalated Disk) 中的「隙形連結 (Gap Junction)」有何關鍵功能？`,
+        opts: [
+          `將荷爾蒙分泌至組織間液以進行旁泌調控`,
+          `讓離子與訊號分子不經細胞外液直接跨細胞傳導，使心肌同步收縮`,
+          `產生膠原蛋白纖維以防止軟骨血管新生`,
+          `作為骨骼肌肋節 (Costamere) 連接肌腱的部位`
+        ],
+        ans: 1,
+        explain: `依據 Week 3 與 Week 4 課程，隙形連結直接連通相鄰細胞質，讓去極化電訊號快速擴散，形成功能性合體細胞。`
+      },
+      {
+        id: `q3`,
+        q: `3. 關於間盤內的「胞橋小體 (Desmosome)」，下列敘述何者正確？`,
+        opts: [
+          `負責製造紅血球血影蛋白`,
+          `是荷爾蒙結合的專一性表面受體`,
+          `將相鄰心肌細胞機械性接合在一起，並作為肌原纖維的附著點`,
+          `只在平滑肌緻密體中出現`
+        ],
+        ans: 2,
+        explain: `胞橋小體猶如強力拉鍊與錨點，在心臟劇烈收縮產生高張力時防止相鄰心肌細胞被扯裂。`
+      },
+      {
+        id: `q4`,
+        q: `4. 腎上腺素由腎上腺髓質釋放進入血液，使心率加快的作用屬於哪一種細胞通訊？`,
+        opts: [
+          `觸泌 (Juxtacrine)`,
+          `荷爾蒙 / 內分泌 (Hormone / Endocrine)`,
+          `自泌 (Autocrine)`,
+          `神經遞質 (Neurotransmitter)`
+        ],
+        ans: 1,
+        explain: `荷爾蒙由內分泌腺體製造並經血液長距離運送至具備對應受體的目標細胞。`
+      },
+      {
+        id: `q5`,
+        q: `5. 當細胞外液發生嚴重「低血鈣 (Hypocalcemia，降至正常 40%)」時，興奮性細胞膜會發生什麼變化？`,
+        opts: [
+          `增加鈉離子通道開啟造成去極化與自發性異常收縮/痙攣`,
+          `完全阻斷所有鈣離子與橫橋結合而立即舒張`,
+          `導致血漿體積瞬間變成細胞內液的兩倍`,
+          `使平滑肌長出橫紋與肌節`
+        ],
+        ans: 0,
+        explain: `Week 4 課程指出：低血鈣會增加細胞膜上鈉離子通道的開啟，引發細胞膜去極化與自發性動作電位（低鈣強直）。`
+      }
+    ];
+    // === SECTION: 頁面互動與狀態持久化 ===
+    function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState({
+          activeModule: activeModule,
+          activeMechTab: activeMechTab,
+          simState: simState
+        }).catch(function () {});
+      }
+    }
+    function restoreAppState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.simState && typeof saved.simState === 'object') {
+        Object.assign(simState, saved.simState);
+      }
+      if (typeof saved.activeMechTab === 'string') {
+        switchMechTab(saved.activeMechTab, true);
+      }
+      if (typeof saved.activeModule === 'string') {
+        switchModule(saved.activeModule, true);
+      }
+      syncUiToSimState();
+    }
+    function syncUiToSimState() {
+      const sBpm = document.getElementById('slider-bpm');
+      const iBpm = document.getElementById('input-bpm');
+      if (sBpm) sBpm.value = simState.bpm;
+      if (iBpm) iBpm.value = simState.bpm;
+      const sFlow = document.getElementById('slider-flow');
+      const iFlow = document.getElementById('input-flow');
+      if (sFlow) sFlow.value = simState.flowRate;
+      if (iFlow) iFlow.value = simState.flowRate;
+      const sTen = document.getElementById('slider-tension');
+      if (sTen) sTen.value = simState.diskTension;
+      const tLbl = document.getElementById('tension-val-label');
+      if (tLbl) tLbl.textContent = `張力 ${simState.diskTension}%`;
+      const sH = document.getElementById('slider-hormone-conc');
+      if (sH) sH.value = simState.hormoneConc;
+      updateToggleButtons();
+      updateTelemetry();
+      selectAnatomyPart(simState.selectedPart, false);
+      setCameraPreset(simState.cameraPreset, true);
+      setMessengerMode(simState.messengerMode, true);
+      renderQuiz();
+    }
+    function switchModule(modId, skipSave) {
+      activeModule = String(modId);
+      const tabs = document.querySelectorAll('.mod-tab');
+      tabs.forEach(function (t) {
+        t.classList.toggle('active', t.dataset.mod === activeModule);
+      });
+      const wb = document.getElementById('main-workbench');
+      const stage = document.getElementById('stage-3d-panel');
+      const modPanel = document.getElementById('module-panel');
+      const codePanel = document.getElementById('mod-code');
+      if (activeModule === 'code') {
+        if (wb) wb.classList.add('code-mode');
+        if (stage) stage.style.display = 'none';
+        if (modPanel) modPanel.style.display = 'none';
+        if (codePanel) codePanel.classList.add('active');
+        renderCodeView();
+      } else {
+        if (wb) wb.classList.remove('code-mode');
+        if (stage) stage.style.display = '';
+        if (modPanel) modPanel.style.display = '';
+        if (codePanel) codePanel.classList.remove('active');
+        const views = document.querySelectorAll('.module-view');
+        views.forEach(function (v) {
+          v.classList.toggle('active', v.id === `mod-${activeModule}`);
+        });
+        resizeCanvases();
+      }
+      if (!skipSave) saveAppState();
+    }
+    function switchMechTab(subId, skipSave) {
+      activeMechTab = String(subId);
+      const btns = document.querySelectorAll('#mod-2 .sub-tabs button');
+      btns.forEach(function (b) {
+        b.classList.toggle('btn-active', b.dataset.sub === activeMechTab);
+      });
+      const panels = document.querySelectorAll('#mod-2 .sub-panel');
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.id === `sub-${activeMechTab}`);
+      });
+      resizeCanvases();
+      if (!skipSave) saveAppState();
+    }
+    function selectHierarchy(key) {
+      const nodes = document.querySelectorAll('.step-node');
+      nodes.forEach(function (n) {
+        n.classList.toggle('active', n.dataset.hier === key);
+      });
+      const detail = document.getElementById('hierarchy-detail');
+      if (detail && HIERARCHY_INFO[key]) {
+        detail.innerHTML = HIERARCHY_INFO[key];
+      }
+    }
+    // Dual-input slider & number dedicated handlers
+    function syncBpmFromSlider(val) {
+      const clamped = Math.max(40, Math.min(180, Number(val) || 72));
+      simState.bpm = clamped;
+      const numEl = document.getElementById('input-bpm');
+      if (numEl) numEl.value = clamped;
+      updateTelemetry();
+      saveAppState();
+    }
+    function syncBpmFromNumber(val) {
+      const clamped = Math.max(40, Math.min(180, Number(val) || 72));
+      simState.bpm = clamped;
+      const sliderEl = document.getElementById('slider-bpm');
+      if (sliderEl) sliderEl.value = clamped;
+      updateTelemetry();
+      saveAppState();
+    }
+    function syncFlowFromSlider(val) {
+      const clamped = Math.max(0.3, Math.min(2.5, Number(val) || 1.0));
+      simState.flowRate = Number(clamped.toFixed(1));
+      const numEl = document.getElementById('input-flow');
+      if (numEl) numEl.value = simState.flowRate;
+      updateTelemetry();
+      saveAppState();
+    }
+    function syncFlowFromNumber(val) {
+      const clamped = Math.max(0.3, Math.min(2.5, Number(val) || 1.0));
+      simState.flowRate = Number(clamped.toFixed(1));
+      const sliderEl = document.getElementById('slider-flow');
+      if (sliderEl) sliderEl.value = simState.flowRate;
+      updateTelemetry();
+      saveAppState();
+    }
+    function applyPhysioPreset(preset) {
+      if (preset === 'rest') {
+        simState.bpm = 72;
+        simState.flowRate = 1.0;
+        simState.hormoneConc = 45;
+      } else if (preset === 'exercise') {
+        simState.bpm = 138;
+        simState.flowRate = 1.9;
+        simState.hormoneConc = 75;
+      } else if (preset === 'sympathetic') {
+        simState.bpm = 165;
+        simState.flowRate = 2.3;
+        simState.hormoneConc = 95;
+      } else if (preset === 'vagal') {
+        simState.bpm = 52;
+        simState.flowRate = 0.7;
+        simState.hormoneConc = 25;
+      }
+      syncUiToSimState();
+      saveAppState();
+    }
+    function updateTelemetry() {
+      const hr = simState.bpm;
+      // Physiological SV curve: slightly increases with moderate exercise, drops slightly at extreme tachycardia due to reduced filling time
+      let sv = 70;
+      if (hr > 80 && hr <= 145) {
+        sv = Math.round(70 + (hr - 80) * 0.28);
+      } else if (hr > 145) {
+        sv = Math.round(88 - (hr - 145) * 0.35);
+      } else if (hr < 65) {
+        sv = Math.round(70 + (65 - hr) * 0.25);
+      }
+      const co = ((hr * sv) / 1000).toFixed(2);
+      const sbp = Math.round(114 + (hr - 72) * 0.42 + (simState.flowRate - 1) * 8);
+      const dbp = Math.round(76 + (hr - 72) * 0.12);
+      const elHr = document.getElementById('val-hr');
+      const elSv = document.getElementById('val-sv');
+      const elCo = document.getElementById('val-co');
+      const elBp = document.getElementById('val-bp');
+      if (elHr) elHr.textContent = hr;
+      if (elSv) elSv.textContent = sv;
+      if (elCo) elCo.textContent = co;
+      if (elBp) elBp.textContent = `${sbp}/${dbp}`;
+      const bpmLbl = document.getElementById('bpm-zone-label');
+      if (bpmLbl) {
+        if (hr < 60) {
+          bpmLbl.textContent = `副交感優勢 / 心搏徐緩`;
+          bpmLbl.className = `status-chip`;
+        } else if (hr <= 100) {
+          bpmLbl.textContent = `正常竇性節律`;
+          bpmLbl.className = `status-chip`;
+        } else if (hr <= 145) {
+          bpmLbl.textContent = `運動交感興奮`;
+          bpmLbl.className = `status-chip amber`;
+        } else {
+          bpmLbl.textContent = `高心率負荷`;
+          bpmLbl.className = `status-chip oxy`;
+        }
+      }
+      const flowLbl = document.getElementById('flow-zone-label');
+      if (flowLbl) {
+        flowLbl.textContent = simState.flowRate > 1.5 ? `高速循環 (${simState.flowRate}x)` : simState.flowRate < 0.7 ? `緩慢灌流 (${simState.flowRate}x)` : `生理標準流速 (${simState.flowRate}x)`;
+      }
+      const ecgLbl = document.getElementById('ecg-status-label');
+      if (ecgLbl) {
+        if (simState.hypocalcemia) {
+          ecgLbl.textContent = `低血鈣異常 · QT 間期延長與自發性期外收縮`;
+        } else if (simState.gapBlocked) {
+          ecgLbl.textContent = `間盤隙形連結阻滯 · 房室傳導不同步`;
+        } else {
+          ecgLbl.textContent = `正常竇性節律 · P-QRS-T 同步 (${hr} BPM)`;
+        }
+      }
+      const syncDisk = document.getElementById('sync-disk-summary');
+      if (syncDisk) {
+        if (simState.gapBlocked) {
+          syncDisk.textContent = `警告：隙形連結阻滯，電訊號無法順暢跨越間盤，心室收縮協調性下降。`;
+        } else if (simState.hypocalcemia) {
+          syncDisk.textContent = `注意：低血鈣使鈉離子通道異常開啟，產生非自主去極化波動。`;
+        } else {
+          syncDisk.textContent = `間盤隙形連結暢通，動作電位與胞橋小體正於 ${hr} BPM 下穩定承受 ${simState.diskTension}% 張力。`;
+        }
+      }
+      const syncHorm = document.getElementById('sync-hormone-summary');
+      if (syncHorm) {
+        syncHorm.textContent = `血漿流速 ${simState.flowRate}x，目前顯示「${simState.messengerMode === 'endocrine' ? '內分泌荷爾蒙' : simState.messengerMode === 'paracrine' ? '旁泌物質' : simState.messengerMode === 'neuro' ? '神經遞質' : '觸泌蛋白'}」訊號（濃度 ${simState.hormoneConc}%）。`;
+      }
+    }
+    function updateToggleButtons() {
+      const map = {
+        'tog-cutaway': simState.cutaway,
+        'tog-flow': simState.showFlow,
+        'tog-valves': simState.showValves,
+        'tog-conduction': simState.showConduction,
+        'tog-coronary': simState.showCoronary,
+        'tog-labels': simState.showLabels,
+        'tog-rotate': simState.autoRotate
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('aria-pressed', map[id] ? 'true' : 'false');
+      });
+    }
+    function toggleLayer(key) {
+      if (key === 'cutaway') simState.cutaway = !simState.cutaway;
+      if (key === 'flow') simState.showFlow = !simState.showFlow;
+      if (key === 'valves') simState.showValves = !simState.showValves;
+      if (key === 'conduction') simState.showConduction = !simState.showConduction;
+      if (key === 'coronary') simState.showCoronary = !simState.showCoronary;
+      if (key === 'labels') simState.showLabels = !simState.showLabels;
+      if (key === 'autoRotate') simState.autoRotate = !simState.autoRotate;
+      updateToggleButtons();
+      applyHeartVisibility();
+      saveAppState();
+    }
+    function selectAnatomyPart(partKey, moveCam) {
+      const info = ANATOMY_DATA[partKey] || ANATOMY_DATA.lv;
+      simState.selectedPart = partKey;
+      const t = document.getElementById('anat-title');
+      const e = document.getElementById('anat-en');
+      const c = document.getElementById('anat-chip');
+      const d = document.getElementById('anat-desc');
+      if (t) t.textContent = info.name;
+      if (e) e.textContent = info.en;
+      if (c) {
+        c.textContent = info.chip;
+        c.className = `status-chip ${info.chipClass}`;
+      }
+      if (d) d.textContent = info.desc;
+      document.querySelectorAll('.heart-pin').forEach(function (p) {
+        p.classList.toggle('selected', p.dataset.part === partKey);
+      });
+      document.querySelectorAll('.anat-quick-btn').forEach(function (b) {
+        b.classList.toggle('btn-active', b.dataset.part === partKey);
+      });
+      if (moveCam && info.cam) {
+        if (partKey === 'conduction' || partKey === 'valves') {
+          simState.cutaway = true;
+          updateToggleButtons();
+          applyHeartVisibility();
+        }
+        setCameraPreset(info.cam);
+      }
+    }
+    function buildAnatomyQuickPills() {
+      const wrap = document.getElementById('anat-quick-pills');
+      if (!wrap) return;
+      const keys = ['lv', 'rv', 'la', 'ra', 'aorta', 'pa', 'valves', 'coronary', 'conduction'];
+      wrap.innerHTML = keys.map(function (k) {
+        const shortName = ANATOMY_DATA[k].name.split(' ')[0];
+        return `<button type="button" class="btn btn-sm anat-quick-btn ${k === simState.selectedPart ? 'btn-active' : ''}" data-part="${k}" onclick="selectAnatomyPart('${k}', true)">${shortName}</button>`;
+      }).join('');
+    }
+    // 15-min Presentation Timer
+    let timerSeconds = 0;
+    let timerInterval = null;
+    function renderTimer() {
+      const el = document.getElementById('timer-display');
+      if (!el) return;
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      el.textContent = `${m}:${s} / 15:00`;
+    }
+    function togglePresentationTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (btn) btn.textContent = `繼續計時`;
+      } else {
+        timerInterval = setInterval(function () {
+          if (timerSeconds < 900) {
+            timerSeconds += 1;
+            renderTimer();
+          }
+        }, 1000);
+        if (btn) btn.textContent = `暫停計時`;
+      }
+    }
+    function resetPresentationTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      renderTimer();
+      const btn = document.getElementById('btn-timer-toggle');
+      if (btn) btn.textContent = `開始計時`;
+    }
+    // Web Audio Heartbeat Synthesizer (Lub-Dub S1/S2)
+    let audioCtx = null;
+    function toggleHeartSound() {
+      simState.soundEnabled = !simState.soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      if (btn) {
+        btn.setAttribute('aria-pressed', simState.soundEnabled ? 'true' : 'false');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = simState.soundEnabled ? `心音合成：開` : `心音合成：關`;
+        btn.classList.toggle('btn-active', simState.soundEnabled);
+      }
+      if (simState.soundEnabled && !audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+    }
+    function playLubDub(type) {
+      if (!simState.soundEnabled || !audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(type === 'lub' ? 62 : 78, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(type === 'lub' ? 0.25 : 0.18, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `重設實驗數據`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設實驗數據`;
+      Object.assign(simState, {
+        bpm: 72,
+        flowRate: 1.0,
+        cutaway: false,
+        showFlow: true,
+        showValves: true,
+        showConduction: true,
+        showCoronary: true,
+        showLabels: true,
+        autoRotate: false,
+        cameraPreset: 'anterior',
+        selectedPart: 'lv',
+        diskTension: 100,
+        gapBlocked: false,
+        hypocalcemia: false,
+        messengerMode: 'endocrine',
+        hormoneConc: 50,
+        quizAnswers: {}
+      });
+      syncUiToSimState();
+      saveAppState();
+    }
+    // Scenarios & Presentation Cues
+    function runScenario(type) {
+      if (type === 'baseline') {
+        simState.bpm = 72;
+        simState.flowRate = 1.0;
+        simState.cutaway = false;
+        simState.gapBlocked = false;
+        simState.hypocalcemia = false;
+        simState.hormoneConc = 50;
+        simState.cameraPreset = 'anterior';
+      } else if (type === 'sprint') {
+        simState.bpm = 152;
+        simState.flowRate = 2.1;
+        simState.diskTension = 175;
+        simState.hormoneConc = 92;
+        simState.messengerMode = 'endocrine';
+        simState.gapBlocked = false;
+        simState.hypocalcemia = false;
+        simState.cameraPreset = 'anterior';
+      } else if (type === 'conduction') {
+        simState.bpm = 108;
+        simState.cutaway = true;
+        simState.showConduction = true;
+        simState.gapBlocked = true;
+        simState.hypocalcemia = true;
+        simState.cameraPreset = 'cutaway';
+      } else if (type === 'valves_tour') {
+        simState.bpm = 64;
+        simState.flowRate = 0.8;
+        simState.cutaway = true;
+        simState.showValves = true;
+        simState.cameraPreset = 'valves';
+        selectAnatomyPart('valves', false);
+      }
+      syncUiToSimState();
+      saveAppState();
+    }
+    function loadPresentationCue(cueNum) {
+      if (cueNum === 1) {
+        switchModule('1');
+        simState.cutaway = false;
+        simState.bpm = 72;
+        setCameraPreset('anterior');
+      } else if (cueNum === 2) {
+        switchModule('2');
+        switchMechTab('2a');
+        simState.cutaway = true;
+        simState.showValves = true;
+        simState.bpm = 65;
+        setCameraPreset('valves');
+        selectAnatomyPart('valves', false);
+      } else if (cueNum === 3) {
+        switchModule('2');
+        switchMechTab('2b');
+        simState.cutaway = true;
+        simState.showConduction = true;
+        setCameraPreset('cutaway');
+        triggerDiskImpulse();
+      } else if (cueNum === 4) {
+        switchModule('2');
+        switchMechTab('2c');
+        injectEpinephrine();
+      } else if (cueNum === 5) {
+        switchModule('6');
+        setCameraPreset('anterior');
+      }
+      syncUiToSimState();
+      saveAppState();
+    }
+    // === SECTION: Three.js 3D 心臟引擎 ===
+    let threeScene = null;
+    let threeCamera = null;
+    let threeRenderer = null;
+    let heartRootGroup = null;
+    let heartCamTarget = new THREE.Vector3(0, 0.1, 0);
+    let camSpherical = { theta: 0.18, phi: 1.42, radius: 5.2 };
+    let targetSpherical = { theta: 0.18, phi: 1.42, radius: 5.2 };
+    let isDragging3D = false;
+    let prevPointer = { x: 0, y: 0 };
+    let webglFallbackMode = false;
+    const heartParts = {
+      lvOuter: null,
+      rvOuter: null,
+      lvInner: null,
+      septum: null,
+      la: null,
+      ra: null,
+      aortaGroup: null,
+      paGroup: null,
+      vcGroup: null,
+      coronaryGroup: null,
+      conductionGroup: null,
+      valvesGroup: null,
+      flowGroup: null
+    };
+    const valveLeaflets = [];
+    const flowParticles = [];
+    const conductionNodes = [];
+    const clickableMeshes = [];
+    const labelAnchors = [];
+    let heartCyclePhase = 0;
+    let lastSoundPhase = -1;
+    function createMyocardiumTextures() {
+      const diffCanvas = document.createElement('canvas');
+      diffCanvas.width = 512;
+      diffCanvas.height = 512;
+      const dCtx = diffCanvas.getContext('2d');
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = 512;
+      bumpCanvas.height = 512;
+      const bCtx = bumpCanvas.getContext('2d');
+      // Rich organic myocardial base gradient
+      const grad = dCtx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, '#8f242c');
+      grad.addColorStop(0.5, '#7a1c24');
+      grad.addColorStop(1, '#5e1319');
+      dCtx.fillStyle = grad;
+      dCtx.fillRect(0, 0, 512, 512);
+      bCtx.fillStyle = '#808080';
+      bCtx.fillRect(0, 0, 512, 512);
+      // Helical cardiac muscle fiber striations
+      for (let i = 0; i < 650; i++) {
+        const x = (i * 47) % 512;
+        const y = (i * 83) % 512;
+        const len = 35 + (i % 45);
+        const angle = -0.55 + Math.sin(i * 0.3) * 0.14;
+        dCtx.strokeStyle = i % 3 === 0 ? 'rgba(182, 58, 66, 0.24)' : 'rgba(54, 10, 14, 0.28)';
+        dCtx.lineWidth = 1.2 + (i % 3) * 0.6;
+        dCtx.beginPath();
+        dCtx.moveTo(x, y);
+        dCtx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+        dCtx.stroke();
+        bCtx.strokeStyle = i % 2 === 0 ? 'rgba(215, 215, 215, 0.3)' : 'rgba(45, 45, 45, 0.3)';
+        bCtx.lineWidth = 1.5;
+        bCtx.beginPath();
+        bCtx.moveTo(x, y);
+        bCtx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+        bCtx.stroke();
+      }
+      // Subtle epicardial adipose streaks & micro-capillaries
+      for (let j = 0; j < 28; j++) {
+        const fx = (j * 71) % 512;
+        const fy = (j * 59) % 512;
+        dCtx.strokeStyle = 'rgba(222, 184, 120, 0.12)';
+        dCtx.lineWidth = 4;
+        dCtx.beginPath();
+        dCtx.moveTo(fx, fy);
+        dCtx.quadraticCurveTo(fx + 22, fy + 16, fx + 48, fy + 6);
+        dCtx.stroke();
+      }
+      const mapTex = new THREE.CanvasTexture(diffCanvas);
+      mapTex.wrapS = THREE.RepeatWrapping;
+      mapTex.wrapT = THREE.RepeatWrapping;
+      mapTex.repeat.set(2, 2);
+      const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+      bumpTex.wrapS = THREE.RepeatWrapping;
+      bumpTex.wrapT = THREE.RepeatWrapping;
+      bumpTex.repeat.set(2, 2);
+      return { map: mapTex, bumpMap: bumpTex };
+    }
+    function sculptOrganicGeometry(geom, fn) {
+      const pos = geom.attributes.position;
+      const v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        fn(v);
+        pos.setXYZ(i, v.x, v.y, v.z);
+      }
+      geom.computeVertexNormals();
+      return geom;
+    }
+    function registerClickable(mesh, partKey) {
+      mesh.userData.partKey = partKey;
+      clickableMeshes.push(mesh);
+    }
+    function buildRealisticHeart() {
+      heartRootGroup = new THREE.Group();
+      threeScene.add(heartRootGroup);
+      const tex = createMyocardiumTextures();
+      const muscleMatOuter = new THREE.MeshPhysicalMaterial({
+        map: tex.map,
+        bumpMap: tex.bumpMap,
+        bumpScale: 0.032,
+        roughness: 0.42,
+        metalness: 0.05,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.24
+      });
+      const muscleMatAtrium = new THREE.MeshPhysicalMaterial({
+        color: 0x9b313a,
+        bumpMap: tex.bumpMap,
+        bumpScale: 0.02,
+        roughness: 0.45,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.28
+      });
+      const oxyVesselMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd13842,
+        roughness: 0.36,
+        clearcoat: 0.5,
+        clearcoatRoughness: 0.22
+      });
+      const deoxyVesselMat = new THREE.MeshPhysicalMaterial({
+        color: 0x3b67a8,
+        roughness: 0.38,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.25
+      });
+      const pvVesselMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd94852,
+        roughness: 0.36,
+        clearcoat: 0.45
+      });
+      // 1. Left Ventricle (conical thick-walled apex pointing lower-left-anterior)
+      const lvGeom = sculptOrganicGeometry(new THREE.SphereGeometry(0.86, 40, 32), function (v) {
+        v.y *= 1.38;
+        const taper = v.y < 0 ? 1 - (-v.y / 1.4) * 0.48 : 1.0;
+        v.x *= 0.88 * taper;
+        v.z *= 0.84 * taper;
+        if (v.y < -0.2) v.x += (-v.y - 0.2) * 0.22; // Tilt apex leftward
+      });
+      heartParts.lvOuter = new THREE.Mesh(lvGeom, muscleMatOuter.clone());
+      heartParts.lvOuter.position.set(0.32, -0.45, -0.02);
+      heartParts.lvOuter.rotation.z = 0.24;
+      registerClickable(heartParts.lvOuter, 'lv');
+      heartRootGroup.add(heartParts.lvOuter);
+      // 2. Right Ventricle (crescent wrapping anteriorly & rightward)
+      const rvGeom = sculptOrganicGeometry(new THREE.SphereGeometry(0.8, 36, 28), function (v) {
+        v.y *= 1.24;
+        const taper = v.y < 0 ? 1 - (-v.y / 1.2) * 0.38 : 1.0;
+        v.x *= 0.92 * taper;
+        v.z *= 0.72 * taper;
+        if (v.y > 0.35) {
+          v.x += 0.16;
+          v.z += 0.1;
+        }
+      });
+      heartParts.rvOuter = new THREE.Mesh(rvGeom, muscleMatOuter.clone());
+      heartParts.rvOuter.position.set(-0.34, -0.35, 0.22);
+      heartParts.rvOuter.rotation.z = 0.18;
+      registerClickable(heartParts.rvOuter, 'rv');
+      heartRootGroup.add(heartParts.rvOuter);
+      // 3. Internal Cutaway Cavity & Thick Septum (revealed when cutaway is ON)
+      const septumGroup = new THREE.Group();
+      const septumWall = new THREE.Mesh(
+        new THREE.BoxGeometry(0.24, 1.55, 1.05),
+        new THREE.MeshPhysicalMaterial({ color: 0x6e171f, roughness: 0.5, clearcoat: 0.3 })
+      );
+      septumWall.position.set(0.02, -0.42, 0.06);
+      septumWall.rotation.z = 0.2;
+      registerClickable(septumWall, 'lv');
+      septumGroup.add(septumWall);
+      const lvChamber = new THREE.Mesh(
+        new THREE.SphereGeometry(0.54, 24, 20),
+        new THREE.MeshStandardMaterial({ color: 0x450b10, roughness: 0.7, side: THREE.BackSide })
+      );
+      lvChamber.scale.set(0.75, 1.35, 0.75);
+      lvChamber.position.set(0.35, -0.45, -0.02);
+      septumGroup.add(lvChamber);
+      const rvChamber = new THREE.Mesh(
+        new THREE.SphereGeometry(0.52, 24, 20),
+        new THREE.MeshStandardMaterial({ color: 0x241638, roughness: 0.7, side: THREE.BackSide })
+      );
+      rvChamber.scale.set(0.78, 1.2, 0.65);
+      rvChamber.position.set(-0.32, -0.36, 0.16);
+      septumGroup.add(rvChamber);
+      // Papillary muscles & chordae tendineae inside LV/RV
+      const papMat = new THREE.MeshStandardMaterial({ color: 0x8f2933, roughness: 0.55 });
+      const chordMat = new THREE.LineBasicMaterial({ color: 0xe6e0d4, transparent: true, opacity: 0.8 });
+      [
+        [0.34, -0.82, 0.08, 0.25, 0.18, 0.05],
+        [-0.32, -0.72, 0.22, -0.36, 0.16, 0.16]
+      ].forEach(function (p) {
+        const pap = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.28, 12), papMat);
+        pap.position.set(p[0], p[1], p[2]);
+        septumGroup.add(pap);
+        const cg = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(p[0], p[1] + 0.12, p[2]),
+          new THREE.Vector3(p[3], p[4], p[5])
+        ]);
+        septumGroup.add(new THREE.Line(cg, chordMat));
+      });
+      heartParts.septum = septumGroup;
+      heartRootGroup.add(septumGroup);
+      // 4. Right Atrium & Right Auricle
+      const raMesh = new THREE.Mesh(new THREE.SphereGeometry(0.56, 28, 22), muscleMatAtrium.clone());
+      raMesh.scale.set(0.95, 1.05, 0.9);
+      raMesh.position.set(-0.62, 0.56, 0.08);
+      registerClickable(raMesh, 'ra');
+      heartParts.ra = raMesh;
+      heartRootGroup.add(raMesh);
+      const rAuricle = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.42, 16), muscleMatAtrium.clone());
+      rAuricle.position.set(-0.48, 0.72, 0.48);
+      rAuricle.rotation.set(0.7, 0, -0.6);
+      registerClickable(rAuricle, 'ra');
+      heartRootGroup.add(rAuricle);
+      // 5. Left Atrium & Left Auricle
+      const laMesh = new THREE.Mesh(new THREE.SphereGeometry(0.54, 28, 22), muscleMatAtrium.clone());
+      laMesh.scale.set(1.05, 0.92, 0.88);
+      laMesh.position.set(0.48, 0.62, -0.26);
+      registerClickable(laMesh, 'la');
+      heartParts.la = laMesh;
+      heartRootGroup.add(laMesh);
+      const lAuricle = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.4, 16), muscleMatAtrium.clone());
+      lAuricle.position.set(0.68, 0.62, 0.2);
+      lAuricle.rotation.set(0.5, 0, 0.7);
+      registerClickable(lAuricle, 'la');
+      heartRootGroup.add(lAuricle);
+      // 6. Great Vessels: Aorta + 3 Arch Branches
+      heartParts.aortaGroup = new THREE.Group();
+      const aortaCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.08, 0.32, 0.02),
+        new THREE.Vector3(0.12, 0.98, 0.08),
+        new THREE.Vector3(0.18, 1.52, -0.08),
+        new THREE.Vector3(0.32, 1.48, -0.42),
+        new THREE.Vector3(0.28, 0.7, -0.64),
+        new THREE.Vector3(0.22, -1.25, -0.58)
+      ]);
+      const aortaTube = new THREE.Mesh(new THREE.TubeGeometry(aortaCurve, 64, 0.24, 20, false), oxyVesselMat);
+      registerClickable(aortaTube, 'aorta');
+      heartParts.aortaGroup.add(aortaTube);
+      // 3 Aortic Arch Branches (Brachiocephalic, Left Common Carotid, Left Subclavian)
+      [
+        [new THREE.Vector3(-0.02, 1.46, -0.02), new THREE.Vector3(-0.2, 2.08, 0.02), 0.095],
+        [new THREE.Vector3(0.14, 1.55, -0.14), new THREE.Vector3(0.14, 2.12, -0.16), 0.075],
+        [new THREE.Vector3(0.28, 1.52, -0.28), new THREE.Vector3(0.46, 2.04, -0.34), 0.075]
+      ].forEach(function (b) {
+        const bCurve = new THREE.CatmullRomCurve3([b[0], b[1]]);
+        const bMesh = new THREE.Mesh(new THREE.TubeGeometry(bCurve, 12, b[2], 14, false), oxyVesselMat);
+        registerClickable(bMesh, 'aorta');
+        heartParts.aortaGroup.add(bMesh);
+      });
+      heartRootGroup.add(heartParts.aortaGroup);
+      // 7. Pulmonary Trunk & Left/Right Pulmonary Arteries
+      heartParts.paGroup = new THREE.Group();
+      const paTrunkCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.18, 0.25, 0.34),
+        new THREE.Vector3(-0.02, 0.85, 0.36),
+        new THREE.Vector3(0.12, 1.14, 0.16)
+      ]);
+      const paTrunk = new THREE.Mesh(new THREE.TubeGeometry(paTrunkCurve, 28, 0.2, 18, false), deoxyVesselMat);
+      registerClickable(paTrunk, 'pa');
+      heartParts.paGroup.add(paTrunk);
+      const lpaCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.12, 1.12, 0.16),
+        new THREE.Vector3(0.72, 1.12, -0.05),
+        new THREE.Vector3(1.18, 1.05, -0.22)
+      ]);
+      const lpa = new THREE.Mesh(new THREE.TubeGeometry(lpaCurve, 20, 0.145, 16, false), deoxyVesselMat);
+      registerClickable(lpa, 'pa');
+      heartParts.paGroup.add(lpa);
+      const rpaCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.12, 1.12, 0.16),
+        new THREE.Vector3(-0.48, 1.06, -0.14),
+        new THREE.Vector3(-1.12, 1.0, -0.22)
+      ]);
+      const rpa = new THREE.Mesh(new THREE.TubeGeometry(rpaCurve, 20, 0.145, 16, false), deoxyVesselMat);
+      registerClickable(rpa, 'pa');
+      heartParts.paGroup.add(rpa);
+      heartRootGroup.add(heartParts.paGroup);
+      // 8. Superior & Inferior Vena Cava + 4 Pulmonary Veins
+      heartParts.vcGroup = new THREE.Group();
+      const svcCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.62, 0.72, 0.02),
+        new THREE.Vector3(-0.66, 1.38, -0.02),
+        new THREE.Vector3(-0.72, 1.98, 0.02)
+      ]);
+      const svc = new THREE.Mesh(new THREE.TubeGeometry(svcCurve, 20, 0.19, 16, false), deoxyVesselMat);
+      registerClickable(svc, 'vc');
+      heartParts.vcGroup.add(svc);
+      const ivcCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.64, 0.28, -0.18),
+        new THREE.Vector3(-0.66, -0.68, -0.26),
+        new THREE.Vector3(-0.64, -1.35, -0.26)
+      ]);
+      const ivc = new THREE.Mesh(new THREE.TubeGeometry(ivcCurve, 20, 0.21, 16, false), deoxyVesselMat);
+      registerClickable(ivc, 'vc');
+      heartParts.vcGroup.add(ivc);
+      // 4 Pulmonary Veins entering Left Atrium
+      [
+        [new THREE.Vector3(0.68, 0.74, -0.32), new THREE.Vector3(1.25, 0.85, -0.4)],
+        [new THREE.Vector3(0.68, 0.52, -0.34), new THREE.Vector3(1.22, 0.45, -0.42)],
+        [new THREE.Vector3(0.22, 0.74, -0.45), new THREE.Vector3(-0.55, 0.78, -0.52)],
+        [new THREE.Vector3(0.22, 0.52, -0.45), new THREE.Vector3(-0.55, 0.48, -0.52)]
+      ].forEach(function (pv) {
+        const pvCurve = new THREE.CatmullRomCurve3([pv[0], pv[1]]);
+        const pvMesh = new THREE.Mesh(new THREE.TubeGeometry(pvCurve, 12, 0.095, 12, false), pvVesselMat);
+        registerClickable(pvMesh, 'la');
+        heartParts.vcGroup.add(pvMesh);
+      });
+      heartRootGroup.add(heartParts.vcGroup);
+      // 9. Coronary Arteries & Cardiac Veins wrapping epicardial surface
+      heartParts.coronaryGroup = new THREE.Group();
+      const corArtMat = new THREE.MeshPhysicalMaterial({ color: 0xff3d4a, roughness: 0.3, emissive: 0x3b080d, clearcoat: 0.6 });
+      const corVeinMat = new THREE.MeshPhysicalMaterial({ color: 0x4578c7, roughness: 0.35 });
+      const ladCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.14, 0.38, 0.42),
+        new THREE.Vector3(0.12, 0.08, 0.62),
+        new THREE.Vector3(0.16, -0.38, 0.64),
+        new THREE.Vector3(0.28, -0.82, 0.52),
+        new THREE.Vector3(0.44, -1.18, 0.28)
+      ]);
+      const ladMesh = new THREE.Mesh(new THREE.TubeGeometry(ladCurve, 32, 0.036, 10, false), corArtMat);
+      registerClickable(ladMesh, 'coronary');
+      heartParts.coronaryGroup.add(ladMesh);
+      const lcxCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.14, 0.38, 0.42),
+        new THREE.Vector3(0.62, 0.32, 0.38),
+        new THREE.Vector3(0.92, 0.24, 0.02),
+        new THREE.Vector3(0.75, 0.12, -0.45)
+      ]);
+      const lcxMesh = new THREE.Mesh(new THREE.TubeGeometry(lcxCurve, 28, 0.032, 10, false), corArtMat);
+      registerClickable(lcxMesh, 'coronary');
+      heartParts.coronaryGroup.add(lcxMesh);
+      const rcaCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.08, 0.36, 0.42),
+        new THREE.Vector3(-0.62, 0.26, 0.44),
+        new THREE.Vector3(-0.88, 0.05, 0.16),
+        new THREE.Vector3(-0.74, -0.34, -0.22),
+        new THREE.Vector3(-0.35, -0.68, -0.35)
+      ]);
+      const rcaMesh = new THREE.Mesh(new THREE.TubeGeometry(rcaCurve, 32, 0.035, 10, false), corArtMat);
+      registerClickable(rcaMesh, 'coronary');
+      heartParts.coronaryGroup.add(rcaMesh);
+      const gcvCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.32, -0.9, 0.46),
+        new THREE.Vector3(0.18, -0.32, 0.67),
+        new THREE.Vector3(0.22, 0.26, 0.52),
+        new THREE.Vector3(0.68, 0.28, 0.26)
+      ]);
+      const gcvMesh = new THREE.Mesh(new THREE.TubeGeometry(gcvCurve, 26, 0.026, 8, false), corVeinMat);
+      registerClickable(gcvMesh, 'coronary');
+      heartParts.coronaryGroup.add(gcvMesh);
+      heartRootGroup.add(heartParts.coronaryGroup);
+      // 10. Four Animated Heart Valves
+      heartParts.valvesGroup = new THREE.Group();
+      const valveDefs = [
+        { name: 'tricuspid', pos: new THREE.Vector3(-0.38, 0.2, 0.14), rot: [0.2, 0, 0.25], cusps: 3, radius: 0.2, kind: 'av' },
+        { name: 'mitral', pos: new THREE.Vector3(0.3, 0.22, -0.05), rot: [0.15, 0, -0.2], cusps: 2, radius: 0.2, kind: 'av' },
+        { name: 'pulmonary', pos: new THREE.Vector3(-0.14, 0.42, 0.32), rot: [-0.2, 0, 0.15], cusps: 3, radius: 0.14, kind: 'sl' },
+        { name: 'aortic', pos: new THREE.Vector3(0.1, 0.38, 0.04), rot: [0.1, 0, -0.1], cusps: 3, radius: 0.15, kind: 'sl' }
+      ];
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0xe6d6bc, roughness: 0.4 });
+      const leafletMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf4e8d1,
+        roughness: 0.32,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.92
+      });
+      valveDefs.forEach(function (vd) {
+        const vGroup = new THREE.Group();
+        vGroup.position.copy(vd.pos);
+        vGroup.rotation.set(vd.rot[0], vd.rot[1], vd.rot[2]);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(vd.radius, 0.028, 10, 24), ringMat);
+        ring.rotation.x = Math.PI / 2;
+        registerClickable(ring, 'valves');
+        vGroup.add(ring);
+        for (let c = 0; c < vd.cusps; c++) {
+          const angle = (c / vd.cusps) * Math.PI * 2;
+          const pivot = new THREE.Group();
+          pivot.position.set(Math.cos(angle) * vd.radius * 0.85, 0, Math.sin(angle) * vd.radius * 0.85);
+          pivot.rotation.y = -angle;
+          const leafGeom = new THREE.CircleGeometry(vd.radius * 0.86, 12, -Math.PI / 3, (2 * Math.PI) / 3);
+          const leaf = new THREE.Mesh(leafGeom, leafletMat);
+          leaf.rotation.x = Math.PI / 2;
+          leaf.position.x = -vd.radius * 0.48;
+          registerClickable(leaf, 'valves');
+          pivot.add(leaf);
+          vGroup.add(pivot);
+          valveLeaflets.push({
+            pivot: pivot,
+            kind: vd.kind
+          });
+        }
+        heartParts.valvesGroup.add(vGroup);
+      });
+      heartRootGroup.add(heartParts.valvesGroup);
+      // 11. Electrical Conduction System (SA -> AV -> His -> Purkinje)
+      heartParts.conductionGroup = new THREE.Group();
+      const condPts = [
+        new THREE.Vector3(-0.56, 0.86, 0.14), // SA Node
+        new THREE.Vector3(-0.22, 0.36, 0.08), // AV Node
+        new THREE.Vector3(0.02, 0.12, 0.06),  // Bundle of His
+        new THREE.Vector3(0.08, -0.58, 0.06), // Septal branch
+        new THREE.Vector3(0.55, -0.95, 0.04), // LV Purkinje apex
+        new THREE.Vector3(0.75, -0.35, 0.06), // LV Purkinje wall
+        new THREE.Vector3(-0.48, -0.78, 0.24),// RV Purkinje apex
+        new THREE.Vector3(-0.68, -0.22, 0.32) // RV Purkinje wall
+      ];
+      const condPath1 = new THREE.CatmullRomCurve3([condPts[0], condPts[1], condPts[2], condPts[3], condPts[4], condPts[5]]);
+      const condPath2 = new THREE.CatmullRomCurve3([condPts[2], condPts[3], condPts[6], condPts[7]]);
+      const condLineMat = new THREE.MeshBasicMaterial({ color: 0x63c7d6, transparent: true, opacity: 0.72 });
+      heartParts.conductionGroup.add(new THREE.Mesh(new THREE.TubeGeometry(condPath1, 32, 0.02, 8, false), condLineMat));
+      heartParts.conductionGroup.add(new THREE.Mesh(new THREE.TubeGeometry(condPath2, 24, 0.018, 8, false), condLineMat));
+      condPts.forEach(function (pt, idx) {
+        const nodeMat = new THREE.MeshBasicMaterial({ color: idx < 2 ? 0xe8b954 : 0x63c7d6 });
+        const node = new THREE.Mesh(new THREE.SphereGeometry(idx < 2 ? 0.065 : 0.04, 12, 12), nodeMat);
+        node.position.copy(pt);
+        registerClickable(node, 'conduction');
+        heartParts.conductionGroup.add(node);
+        conductionNodes.push({ mesh: node, order: idx / condPts.length });
+      });
+      heartRootGroup.add(heartParts.conductionGroup);
+      // 12. Blood Flow Particles (Blue Deoxygenated & Red Oxygenated)
+      heartParts.flowGroup = new THREE.Group();
+      const deoxySpline = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.68, 1.85, 0.02),
+        new THREE.Vector3(-0.6, 0.65, 0.06),
+        new THREE.Vector3(-0.38, 0.15, 0.14),
+        new THREE.Vector3(-0.34, -0.5, 0.2),
+        new THREE.Vector3(-0.14, 0.45, 0.32),
+        new THREE.Vector3(0.08, 1.12, 0.18),
+        new THREE.Vector3(1.1, 1.05, -0.2)
+      ]);
+      const oxySpline = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(1.18, 0.8, -0.38),
+        new THREE.Vector3(0.48, 0.6, -0.24),
+        new THREE.Vector3(0.3, 0.18, -0.04),
+        new THREE.Vector3(0.35, -0.62, 0.0),
+        new THREE.Vector3(0.1, 0.4, 0.04),
+        new THREE.Vector3(0.18, 1.5, -0.1),
+        new THREE.Vector3(0.24, -1.1, -0.58)
+      ]);
+      const rbcGeom = new THREE.SphereGeometry(0.042, 10, 10);
+      const deoxyParticleMat = new THREE.MeshBasicMaterial({ color: 0x5ca4f7 });
+      const oxyParticleMat = new THREE.MeshBasicMaterial({ color: 0xff5959 });
+      for (let i = 0; i < 65; i++) {
+        const mB = new THREE.Mesh(rbcGeom, deoxyParticleMat);
+        heartParts.flowGroup.add(mB);
+        flowParticles.push({ mesh: mB, spline: deoxySpline, t: i / 65 });
+        const mR = new THREE.Mesh(rbcGeom, oxyParticleMat);
+        heartParts.flowGroup.add(mR);
+        flowParticles.push({ mesh: mR, spline: oxySpline, t: (i + 0.5) / 65 });
+      }
+      heartRootGroup.add(heartParts.flowGroup);
+      // 13. Projected 3D Labels
+      const labelDefs = [
+        { key: 'aorta', text: `主動脈弓`, pos: new THREE.Vector3(0.2, 1.72, -0.05) },
+        { key: 'pa', text: `肺動脈幹`, pos: new THREE.Vector3(-0.08, 1.05, 0.45) },
+        { key: 'vc', text: `上腔靜脈`, pos: new THREE.Vector3(-0.78, 1.48, 0.05) },
+        { key: 'ra', text: `右心房`, pos: new THREE.Vector3(-0.92, 0.58, 0.16) },
+        { key: 'la', text: `左心房`, pos: new THREE.Vector3(0.85, 0.68, -0.25) },
+        { key: 'rv', text: `右心室`, pos: new THREE.Vector3(-0.62, -0.45, 0.65) },
+        { key: 'lv', text: `左心室 (心尖)`, pos: new THREE.Vector3(0.68, -0.82, 0.45) },
+        { key: 'coronary', text: `冠狀動脈 LAD`, pos: new THREE.Vector3(0.18, -0.25, 0.72) },
+        { key: 'valves', text: `四大瓣膜區`, pos: new THREE.Vector3(0.02, 0.34, 0.16) }
+      ];
+      const overlay = document.getElementById('heart-labels-overlay');
+      if (overlay) {
+        overlay.innerHTML = '';
+        labelDefs.forEach(function (ld) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'heart-pin';
+          btn.dataset.part = ld.key;
+          btn.textContent = ld.text;
+          btn.onclick = function (ev) {
+            ev.stopPropagation();
+            selectAnatomyPart(ld.key, true);
+          };
+          overlay.appendChild(btn);
+          labelAnchors.push({ el: btn, pos: ld.pos, key: ld.key });
+        });
+      }
+      applyHeartVisibility();
+    }
+    function applyHeartVisibility() {
+      if (!heartRootGroup) return;
+      const cut = simState.cutaway;
+      if (heartParts.lvOuter) {
+        heartParts.lvOuter.material.transparent = cut;
+        heartParts.lvOuter.material.opacity = cut ? 0.24 : 1.0;
+        heartParts.lvOuter.material.depthWrite = !cut;
+      }
+      if (heartParts.rvOuter) {
+        heartParts.rvOuter.material.transparent = cut;
+        heartParts.rvOuter.material.opacity = cut ? 0.22 : 1.0;
+        heartParts.rvOuter.material.depthWrite = !cut;
+      }
+      if (heartParts.ra) {
+        heartParts.ra.material.transparent = cut;
+        heartParts.ra.material.opacity = cut ? 0.38 : 1.0;
+        heartParts.ra.material.depthWrite = !cut;
+      }
+      if (heartParts.la) {
+        heartParts.la.material.transparent = cut;
+        heartParts.la.material.opacity = cut ? 0.38 : 1.0;
+        heartParts.la.material.depthWrite = !cut;
+      }
+      if (heartParts.septum) heartParts.septum.visible = cut;
+      if (heartParts.flowGroup) heartParts.flowGroup.visible = simState.showFlow;
+      if (heartParts.valvesGroup) heartParts.valvesGroup.visible = simState.showValves;
+      if (heartParts.conductionGroup) heartParts.conductionGroup.visible = simState.showConduction;
+      if (heartParts.coronaryGroup) heartParts.coronaryGroup.visible = simState.showCoronary;
+      const overlay = document.getElementById('heart-labels-overlay');
+      if (overlay) overlay.style.display = simState.showLabels ? 'block' : 'none';
+    }
+    function setCameraPreset(preset, skipSave) {
+      simState.cameraPreset = preset;
+      document.querySelectorAll('.cam-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.cam === preset);
+      });
+      if (preset === 'anterior') {
+        targetSpherical = { theta: 0.16, phi: 1.42, radius: 5.1 };
+      } else if (preset === 'cutaway') {
+        simState.cutaway = true;
+        updateToggleButtons();
+        applyHeartVisibility();
+        targetSpherical = { theta: 0.32, phi: 1.38, radius: 4.5 };
+      } else if (preset === 'valves') {
+        simState.cutaway = true;
+        simState.showValves = true;
+        updateToggleButtons();
+        applyHeartVisibility();
+        targetSpherical = { theta: 0.08, phi: 0.46, radius: 4.2 };
+      } else if (preset === 'coronary') {
+        simState.cutaway = false;
+        simState.showCoronary = true;
+        updateToggleButtons();
+        applyHeartVisibility();
+        targetSpherical = { theta: 0.55, phi: 1.48, radius: 4.3 };
+      } else if (preset === 'right') {
+        targetSpherical = { theta: -1.15, phi: 1.38, radius: 4.7 };
+      } else if (preset === 'left') {
+        targetSpherical = { theta: 1.25, phi: 1.35, radius: 4.7 };
+      }
+      if (!skipSave) saveAppState();
+    }
+    function init3DHeart() {
+      const wrap = document.getElementById('heart-canvas-wrap');
+      const canvas = document.getElementById('heart-3d-canvas');
+      if (!wrap || !canvas) return;
+      if (typeof THREE === 'undefined') {
+        webglFallbackMode = true;
+        const notice = document.getElementById('fallback-3d-notice');
+        if (notice) notice.style.display = 'inline-flex';
+        return;
+      }
+      try {
+        threeScene = new THREE.Scene();
+        threeCamera = new THREE.PerspectiveCamera(42, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.1, 50);
+        threeRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        threeRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        threeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        threeRenderer.toneMappingExposure = 1.15;
+        // Studio Medical Lighting (Key, Cool Fill, Rim)
+        const hemi = new THREE.HemisphereLight(0xcfe8f0, 0x1a1e24, 0.9);
+        threeScene.add(hemi);
+        const keyLight = new THREE.DirectionalLight(0xfff1e6, 2.2);
+        keyLight.position.set(3.5, 4.5, 5.0);
+        threeScene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0x63c7d6, 1.25);
+        rimLight.position.set(-4.0, 2.5, -3.5);
+        threeScene.add(rimLight);
+        const bottomFill = new THREE.PointLight(0xd13842, 0.8, 12);
+        bottomFill.position.set(0.5, -3.0, 2.5);
+        threeScene.add(bottomFill);
+        buildRealisticHeart();
+        // Pointer Orbit & Raycasting
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        let downPos = { x: 0, y: 0 };
+        wrap.addEventListener('pointerdown', function (e) {
+          isDragging3D = true;
+          prevPointer = { x: e.clientX, y: e.clientY };
+          downPos = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!isDragging3D) return;
+          const dx = e.clientX - prevPointer.x;
+          const dy = e.clientY - prevPointer.y;
+          prevPointer = { x: e.clientX, y: e.clientY };
+          targetSpherical.theta -= dx * 0.008;
+          targetSpherical.phi = Math.max(0.25, Math.min(2.65, targetSpherical.phi - dy * 0.008));
+        });
+        window.addEventListener('pointerup', function (e) {
+          if (!isDragging3D) return;
+          isDragging3D = false;
+          const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+          if (dist < 5 && e.target === canvas) {
+            const rect = canvas.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, threeCamera);
+            const hits = raycaster.intersectObjects(clickableMeshes, false);
+            if (hits.length > 0 && hits[0].object.userData.partKey) {
+              selectAnatomyPart(hits[0].object.userData.partKey, false);
+            }
+          }
+        });
+        wrap.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          targetSpherical.radius = Math.max(2.6, Math.min(8.5, targetSpherical.radius + e.deltaY * 0.0035));
+        }, { passive: false });
+      } catch (err) {
+        webglFallbackMode = true;
+        const notice = document.getElementById('fallback-3d-notice');
+        if (notice) notice.style.display = 'inline-flex';
+      }
+    }
+    function draw2DFallbackHeart(dt) {
+      const canvas = document.getElementById('heart-3d-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+      const freq = simState.bpm / 60;
+      heartCyclePhase = (heartCyclePhase + dt * freq) % 1;
+      const ventPulse = heartCyclePhase >= 0.14 && heartCyclePhase < 0.42
+        ? Math.sin(((heartCyclePhase - 0.14) / 0.28) * Math.PI)
+        : 0;
+      const scale = 1 - ventPulse * 0.07;
+      const phaseEl = document.getElementById('cycle-phase-text');
+      if (phaseEl) {
+        phaseEl.textContent = heartCyclePhase < 0.14
+          ? `心房收縮期 (Atrial Systole · P波)`
+          : heartCyclePhase < 0.42
+            ? `心室射血期 (Ventricular Ejection · S1)`
+            : `心室充血舒張期 (Ventricular Filling)`;
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.52);
+      ctx.scale(scale, scale);
+      // Right Heart (Deoxygenated Blue-Red) & Left Heart (Oxygenated Thick Wall)
+      ctx.fillStyle = '#3b67a8';
+      ctx.fillRect(-52, -165, 28, 72); // SVC
+      ctx.fillStyle = '#d13842';
+      ctx.beginPath();
+      ctx.arc(8, -110, 52, Math.PI, 0);
+      ctx.lineWidth = 26;
+      ctx.strokeStyle = '#d13842';
+      ctx.stroke();
+      // Main Myocardial Body
+      ctx.fillStyle = simState.cutaway ? 'rgba(148, 42, 52, 0.35)' : '#8f2530';
+      ctx.strokeStyle = '#d13842';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, -82);
+      ctx.bezierCurveTo(-125, -90, -130, 55, 22, 138);
+      ctx.bezierCurveTo(135, 70, 125, -85, 0, -82);
+      ctx.fill();
+      ctx.stroke();
+      if (simState.cutaway) {
+        // Interventricular Septum
+        ctx.strokeStyle = '#6e171f';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(-4, -22);
+        ctx.lineTo(14, 118);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    function updateHeartAnimation(dt) {
+      if (webglFallbackMode) {
+        draw2DFallbackHeart(dt);
+        return;
+      }
+      if (!heartRootGroup) return;
+      const freq = simState.bpm / 60;
+      heartCyclePhase = (heartCyclePhase + dt * freq) % 1;
+      // Cardiac cycle physiological phases:
+      // 0.00-0.14: Atrial Systole (P wave)
+      // 0.14-0.42: Ventricular Systole / Ejection (QRS -> S1 lub)
+      // 0.42-1.00: Diastole / Filling (T wave -> S2 dub)
+      const phaseEl = document.getElementById('cycle-phase-text');
+      let atrialContract = 0;
+      let ventContract = 0;
+      let avOpen = 1;
+      let slOpen = 0;
+      if (heartCyclePhase < 0.14) {
+        atrialContract = Math.sin((heartCyclePhase / 0.14) * Math.PI);
+        if (phaseEl) phaseEl.textContent = `心房收縮期 (Atrial Systole · P波)`;
+      } else if (heartCyclePhase < 0.42) {
+        const p = (heartCyclePhase - 0.14) / 0.28;
+        ventContract = Math.sin(p * Math.PI);
+        avOpen = 0;
+        slOpen = Math.sin(p * Math.PI);
+        if (phaseEl) phaseEl.textContent = `心室射血期 (Ventricular Ejection · S1)`;
+        if (lastSoundPhase !== 1) {
+          lastSoundPhase = 1;
+          playLubDub('lub');
+        }
+      } else {
+        avOpen = 1;
+        slOpen = 0;
+        if (heartCyclePhase < 0.52) {
+          if (phaseEl) phaseEl.textContent = `等容舒張期 (Diastole · S2 瓣膜關閉)`;
+          if (lastSoundPhase !== 2) {
+            lastSoundPhase = 2;
+            playLubDub('dub');
+          }
+        } else {
+          if (phaseEl) phaseEl.textContent = `心室充血舒張期 (Ventricular Filling)`;
+        }
+      }
+      // Pumping deformation & torsional squeeze
+      const vScaleXZ = 1 - ventContract * 0.11;
+      const vScaleY = 1 - ventContract * 0.06;
+      const aScale = 1 - atrialContract * 0.12;
+      if (heartParts.lvOuter) {
+        heartParts.lvOuter.scale.set(vScaleXZ, vScaleY, vScaleXZ);
+        heartParts.lvOuter.rotation.y = ventContract * 0.06;
+      }
+      if (heartParts.rvOuter) {
+        heartParts.rvOuter.scale.set(vScaleXZ, vScaleY, vScaleXZ);
+      }
+      if (heartParts.la) heartParts.la.scale.set(1.05 * aScale, 0.92 * aScale, 0.88 * aScale);
+      if (heartParts.ra) heartParts.ra.scale.set(0.95 * aScale, 1.05 * aScale, 0.9 * aScale);
+      if (heartParts.aortaGroup) {
+        const aortExpand = 1 + slOpen * 0.045;
+        heartParts.aortaGroup.scale.set(aortExpand, 1, aortExpand);
+      }
+      // Animate Valves
+      valveLeaflets.forEach(function (vl) {
+        const openAmt = vl.kind === 'av' ? avOpen : slOpen;
+        const targetAngle = openAmt ? -0.95 : 0.05;
+        vl.pivot.rotation.z += (targetAngle - vl.pivot.rotation.z) * 0.25;
+      });
+      // Animate Conduction Nodes
+      conductionNodes.forEach(function (cn) {
+        const dist = Math.abs(heartCyclePhase - cn.order * 0.4);
+        const glow = dist < 0.08 ? 1.55 : 1.0;
+        cn.mesh.scale.setScalar(glow);
+      });
+      // Animate Blood Flow Particles
+      if (simState.showFlow) {
+        const speed = (0.16 + ventContract * 0.45) * simState.flowRate * (simState.bpm / 72);
+        flowParticles.forEach(function (fp) {
+          fp.t = (fp.t + dt * speed) % 1;
+          fp.spline.getPointAt(fp.t, fp.mesh.position);
+        });
+      }
+      // Smooth Camera Orbit
+      if (simState.autoRotate && !isDragging3D) {
+        targetSpherical.theta += dt * 0.28;
+      }
+      camSpherical.theta += (targetSpherical.theta - camSpherical.theta) * 0.12;
+      camSpherical.phi += (targetSpherical.phi - camSpherical.phi) * 0.12;
+      camSpherical.radius += (targetSpherical.radius - camSpherical.radius) * 0.12;
+      const sinPhi = Math.sin(camSpherical.phi);
+      threeCamera.position.set(
+        heartCamTarget.x + camSpherical.radius * sinPhi * Math.sin(camSpherical.theta),
+        heartCamTarget.y + camSpherical.radius * Math.cos(camSpherical.phi),
+        heartCamTarget.z + camSpherical.radius * sinPhi * Math.cos(camSpherical.theta)
+      );
+      threeCamera.lookAt(heartCamTarget);
+      threeRenderer.render(threeScene, threeCamera);
+      // Project 3D labels onto 2D overlay
+      if (simState.showLabels) {
+        const wrap = document.getElementById('heart-canvas-wrap');
+        if (wrap) {
+          const w = wrap.clientWidth;
+          const h = wrap.clientHeight;
+          const proj = new THREE.Vector3();
+          labelAnchors.forEach(function (la) {
+            proj.copy(la.pos).project(threeCamera);
+            const x = (proj.x * 0.5 + 0.5) * w;
+            const y = (-proj.y * 0.5 + 0.5) * h;
+            if (proj.z > 1 || x < 20 || x > w - 20 || y < 20 || y > h - 20) {
+              la.el.style.opacity = '0';
+              la.el.style.pointerEvents = 'none';
+            } else {
+              la.el.style.opacity = '1';
+              la.el.style.pointerEvents = 'auto';
+              la.el.style.left = `${x}px`;
+              la.el.style.top = `${y}px`;
+            }
+          });
+        }
+      }
+    }
+    // === SECTION: 間盤與荷爾蒙微觀模擬 ===
+    // 1. Live ECG Canvas
+    const ecgBuffer = new Array(220).fill(0);
+    function updateAndDrawEcg() {
+      const canvas = document.getElementById('ecg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+      // Compute ECG Lead II sample for current heartCyclePhase
+      const p = heartCyclePhase;
+      let val = 0;
+      if (p > 0.04 && p < 0.13) {
+        val = 0.22 * Math.sin(((p - 0.04) / 0.09) * Math.PI); // P wave
+      } else if (p >= 0.16 && p < 0.19) {
+        val = -0.18 * Math.sin(((p - 0.16) / 0.03) * Math.PI); // Q
+      } else if (p >= 0.19 && p < 0.25) {
+        val = 1.0 * Math.sin(((p - 0.19) / 0.06) * Math.PI); // R peak
+      } else if (p >= 0.25 && p < 0.29) {
+        val = -0.28 * Math.sin(((p - 0.25) / 0.04) * Math.PI); // S
+      } else if (p >= 0.42 && p < 0.58) {
+        val = 0.34 * Math.sin(((p - 0.42) / 0.16) * Math.PI); // T wave
+      }
+      if (simState.hypocalcemia && Math.random() < 0.12) {
+        val += (Math.random() - 0.5) * 0.25;
+      }
+      ecgBuffer.push(val);
+      if (ecgBuffer.length > 220) ecgBuffer.shift();
+      ctx.clearRect(0, 0, w, h);
+      // Subtle medical grid
+      ctx.strokeStyle = 'rgba(56, 81, 92, 0.28)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 22) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 22) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+      // Draw ECG Waveform
+      ctx.strokeStyle = simState.hypocalcemia ? '#f27474' : '#87d69b';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      const baseLine = h * 0.65;
+      const amp = h * 0.48;
+      for (let i = 0; i < ecgBuffer.length; i++) {
+        const x = (i / (ecgBuffer.length - 1)) * w;
+        const y = baseLine - ecgBuffer[i] * amp;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    // 2. Micro-Scale Intercalated Disk Canvas (Gap Junctions + Desmosomes)
+    let diskWaveProgress = 1.2;
+    const diskIons = [];
+    for (let i = 0; i < 24; i++) {
+      diskIons.push({
+        x: 40 + (i * 11) % 210,
+        y: 65 + (i * 23) % 72,
+        vx: 95 + (i % 4) * 18,
+        kind: i % 2 === 0 ? 'Ca²⁺' : 'Na⁺'
+      });
+    }
+    function triggerDiskImpulse() {
+      diskWaveProgress = 0;
+    }
+    function updateDiskTension(val) {
+      simState.diskTension = Number(val) || 100;
+      const lbl = document.getElementById('tension-val-label');
+      if (lbl) lbl.textContent = `張力 ${simState.diskTension}%`;
+      updateTelemetry();
+    }
+    function toggleGapBlock() {
+      simState.gapBlocked = !simState.gapBlocked;
+      const btn = document.getElementById('btn-gap-block');
+      if (btn) {
+        btn.setAttribute('aria-pressed', simState.gapBlocked ? 'true' : 'false');
+        btn.classList.toggle('btn-active', simState.gapBlocked);
+      }
+      updateTelemetry();
+      saveAppState();
+    }
+    function toggleHypocalcemia() {
+      simState.hypocalcemia = !simState.hypocalcemia;
+      const btn = document.getElementById('btn-hypocalcemia');
+      if (btn) {
+        btn.setAttribute('aria-pressed', simState.hypocalcemia ? 'true' : 'false');
+        btn.classList.toggle('btn-active', simState.hypocalcemia);
+      }
+      updateTelemetry();
+      saveAppState();
+    }
+    function drawIntercalatedDisk(dt) {
+      const canvas = document.getElementById('disk-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+      diskWaveProgress += dt * (simState.bpm / 72) * 0.75;
+      if (diskWaveProgress > 1.4) diskWaveProgress = 0;
+      ctx.clearRect(0, 0, w, h);
+      const midX = w * 0.5;
+      const stretch = ((simState.diskTension - 100) / 100) * 10;
+      const leftEdge = midX - 8 - Math.max(0, stretch * 0.5);
+      const rightEdge = midX + 8 + Math.max(0, stretch * 0.5);
+      // Cell A (Left) & Cell B (Right) cytoplasm
+      const actA = Math.max(0, 1 - Math.abs(diskWaveProgress - 0.25) * 3.5);
+      const actB = simState.gapBlocked ? 0.05 : Math.max(0, 1 - Math.abs(diskWaveProgress - 0.62) * 3.5);
+      ctx.fillStyle = `rgba(148, 42, 52, ${0.35 + actA * 0.3})`;
+      ctx.fillRect(16, 28, leftEdge - 16, h - 56);
+      ctx.fillStyle = `rgba(148, 42, 52, ${0.35 + actB * 0.3})`;
+      ctx.fillRect(rightEdge, 28, w - 16 - rightEdge, h - 56);
+      // Striated Sarcomeres (Z-discs & Myofibrils)
+      ctx.strokeStyle = 'rgba(237, 243, 245, 0.24)';
+      ctx.lineWidth = 2;
+      for (let sx = 32; sx < leftEdge - 14; sx += 26 - actA * 3) {
+        ctx.beginPath();
+        ctx.moveTo(sx, 38);
+        ctx.lineTo(sx, h - 38);
+        ctx.stroke();
+      }
+      for (let sx = rightEdge + 18; sx < w - 26; sx += 26 - actB * 3) {
+        ctx.beginPath();
+        ctx.moveTo(sx, 38);
+        ctx.lineTo(sx, h - 38);
+        ctx.stroke();
+      }
+      // Single Central Nucleus in each Cardiomyocyte
+      ctx.fillStyle = 'rgba(99, 199, 214, 0.25)';
+      ctx.strokeStyle = '#63c7d6';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.22, h * 0.5, 32, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(w * 0.78, h * 0.5, 32, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Top Region: Gap Junction Channels (隙形連結)
+      const gjYs = [62, 92, 122];
+      gjYs.forEach(function (gy) {
+        ctx.fillStyle = simState.gapBlocked ? '#f27474' : '#63c7d6';
+        ctx.fillRect(leftEdge - 6, gy - 8, (rightEdge - leftEdge) + 12, 16);
+        ctx.fillStyle = '#0c1214';
+        ctx.fillRect(leftEdge - 4, gy - 3, (rightEdge - leftEdge) + 8, 6);
+      });
+      // Animate Ca2+ / Na+ Ions crossing Gap Junction
+      diskIons.forEach(function (ion) {
+        ion.x += ion.vx * dt * (simState.bpm / 72);
+        if (!simState.gapBlocked) {
+          if (ion.x > w - 24) ion.x = 24;
+        } else {
+          if (ion.x > leftEdge - 12) ion.x = 24; // Blocked at junction!
+        }
+        ctx.fillStyle = ion.kind === 'Ca²⁺' ? '#e8b954' : '#87d69b';
+        ctx.beginPath();
+        ctx.arc(ion.x, ion.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      // Bottom Region: Desmosomes (胞橋小體) with anchoring plaques & tension lines
+      const desYs = [h - 115, h - 72];
+      desYs.forEach(function (dy) {
+        // Dense plaques inside both cell membranes
+        ctx.fillStyle = '#e8b954';
+        ctx.fillRect(leftEdge - 10, dy - 16, 10, 32);
+        ctx.fillRect(rightEdge, dy - 16, 10, 32);
+        // Cadherin cross-filaments holding cells against systolic tension
+        ctx.strokeStyle = simState.diskTension > 150 ? '#f08c70' : '#edf3f5';
+        ctx.lineWidth = 2;
+        for (let off = -10; off <= 10; off += 7) {
+          ctx.beginPath();
+          ctx.moveTo(leftEdge, dy + off);
+          ctx.lineTo(rightEdge, dy + off);
+          ctx.stroke();
+        }
+      });
+      // Labels
+      ctx.font = '600 12px "Noto Sans TC", sans-serif';
+      ctx.fillStyle = '#edf3f5';
+      ctx.fillText(`心肌細胞 A (單核/橫紋)`, 24, 20);
+      ctx.fillText(`心肌細胞 B (功能性合體)`, w - 162, 20);
+      ctx.fillStyle = simState.gapBlocked ? '#f27474' : '#63c7d6';
+      ctx.fillText(simState.gapBlocked ? `隙形連結：通道阻滯` : `隙形連結：離子直接傳導`, midX - 66, 42);
+      ctx.fillStyle = '#e8b954';
+      ctx.fillText(`胞橋小體：錨定肌原纖維 (拉力 ${simState.diskTension}%)`, midX - 118, h - 14);
+    }
+    // 3. Micro-Scale Hormone Blood Plasma Transport Canvas
+    const plasmaParticles = [];
+    for (let i = 0; i < 36; i++) {
+      plasmaParticles.push({
+        x: (i * 29) % 600,
+        y: 55 + (i * 19) % 95,
+        isRbc: i < 12,
+        bound: false
+      });
+    }
+    function setMessengerMode(mode, skipSave) {
+      simState.messengerMode = mode;
+      document.querySelectorAll('#sub-2c [data-msg]').forEach(function (b) {
+        b.classList.toggle('btn-active', b.dataset.msg === mode);
+      });
+      const desc = document.getElementById('hormone-mode-desc');
+      if (desc) {
+        if (mode === 'endocrine') {
+          desc.innerHTML = `<strong>荷爾蒙 (Hormone)：</strong>由內分泌腺體製造分泌，經<strong>血液循環</strong>長距離輸送，僅與具備專一性受體的「目標細胞」結合。`;
+        } else if (mode === 'paracrine') {
+          desc.innerHTML = `<strong>旁泌物質 (Paracrine)：</strong>不需進入血液長距離運送，直接擴散至鄰近組織細胞（例如血管平滑肌受傷後的局部修復訊號）。`;
+        } else if (mode === 'neuro') {
+          desc.innerHTML = `<strong>神經遞質 (Neurotransmitter)：</strong>從神經元末梢直接釋放至突觸間隙（如交感神經釋放正腎上腺素加速竇房結放電）。`;
+        } else {
+          desc.innerHTML = `<strong>觸泌 (Juxtacrine)：</strong>化學信使附著在製造細胞膜上，不釋放至細胞外液，必須兩細胞直接膜蛋白接觸才能反應。`;
+        }
+      }
+      updateTelemetry();
+      if (!skipSave) saveAppState();
+    }
+    function updateHormoneConc(val) {
+      simState.hormoneConc = Number(val) || 50;
+      const lbl = document.getElementById('hormone-conc-label');
+      if (lbl) lbl.textContent = `濃度 ${simState.hormoneConc}%`;
+      updateTelemetry();
+    }
+    function injectEpinephrine() {
+      simState.messengerMode = 'endocrine';
+      simState.hormoneConc = 95;
+      simState.bpm = 158;
+      simState.flowRate = 2.2;
+      syncUiToSimState();
+      saveAppState();
+    }
+    function injectAnp() {
+      simState.messengerMode = 'endocrine';
+      simState.hormoneConc = 70;
+      simState.bpm = 64;
+      simState.flowRate = 0.9;
+      syncUiToSimState();
+      saveAppState();
+    }
+    function drawRoundedRect(ctx, x, y, width, height, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + width - r, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+      ctx.lineTo(x + width, y + height - r);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      ctx.lineTo(x + r, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+    function drawHormoneTransport(dt) {
+      const canvas = document.getElementById('hormone-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+      ctx.clearRect(0, 0, w, h);
+      // Upper Blood Vessel Lumen (Plasma)
+      ctx.fillStyle = 'rgba(209, 56, 66, 0.16)';
+      ctx.fillRect(0, 32, w, 128);
+      // Endothelial Wall
+      ctx.fillStyle = '#1c2a30';
+      ctx.fillRect(0, 24, w, 8);
+      ctx.fillRect(0, 160, w, 10);
+      // Target Cell (Left) vs Non-Target Cell (Right)
+      const targetX = w * 0.28;
+      const nonTargetX = w * 0.72;
+      ctx.fillStyle = 'rgba(22, 56, 64, 0.85)';
+      ctx.strokeStyle = '#63c7d6';
+      ctx.lineWidth = 1.5;
+      drawRoundedRect(ctx, targetX - 95, 194, 190, 76, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(21, 32, 36, 0.85)';
+      ctx.strokeStyle = '#415861';
+      drawRoundedRect(ctx, nonTargetX - 95, 194, 190, 76, 10);
+      ctx.fill();
+      ctx.stroke();
+      // Specific Y-shaped Receptors ONLY on Target Cell
+      for (let rx = targetX - 55; rx <= targetX + 55; rx += 36) {
+        ctx.strokeStyle = '#87d69b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(rx, 194);
+        ctx.lineTo(rx, 182);
+        ctx.moveTo(rx - 6, 176);
+        ctx.lineTo(rx, 182);
+        ctx.lineTo(rx + 6, 176);
+        ctx.stroke();
+      }
+      // Move RBCs & Messengers
+      const activeCount = Math.max(4, Math.round((simState.hormoneConc / 100) * 24));
+      const speed = 75 * simState.flowRate;
+      plasmaParticles.forEach(function (pt, idx) {
+        if (pt.isRbc) {
+          pt.x = (pt.x + speed * dt) % (w + 40);
+          ctx.fillStyle = '#ef6363';
+          ctx.beginPath();
+          ctx.ellipse(pt.x - 20, pt.y, 12, 6, 0.1, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (idx - 12 < activeCount) {
+          if (simState.messengerMode === 'endocrine') {
+            pt.x = (pt.x + speed * 1.15 * dt) % (w + 20);
+            const nearTarget = Math.abs(pt.x - targetX) < 60 && pt.y > 125;
+            const drawY = nearTarget ? 176 : pt.y;
+            ctx.fillStyle = nearTarget ? '#87d69b' : '#e8b954';
+            ctx.beginPath();
+            ctx.arc(pt.x, drawY, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (simState.messengerMode === 'paracrine') {
+            const px = targetX - 115 + Math.sin(performance.now() * 0.002 + idx) * 45 + 65;
+            const py = 175 + Math.cos(performance.now() * 0.002 + idx) * 14;
+            ctx.fillStyle = '#e8b954';
+            ctx.beginPath();
+            ctx.arc(px, py, 4, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (simState.messengerMode === 'neuro') {
+            const nx = targetX + (idx % 5 - 2) * 14;
+            const ny = 166 + ((performance.now() * 0.04 + idx * 7) % 18);
+            ctx.fillStyle = '#63c7d6';
+            ctx.beginPath();
+            ctx.arc(nx, ny, 4, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#f08c70';
+            ctx.fillRect(targetX - 30 + (idx % 4) * 18, 174, 8, 14);
+          }
+        }
+      });
+      // Labels
+      ctx.font = '600 12px "Noto Sans TC", sans-serif';
+      ctx.fillStyle = '#edf3f5';
+      ctx.fillText(`血液流動方向 (血漿流速 ${simState.flowRate}x) →`, 14, 18);
+      ctx.fillText(`目標細胞 (具專一性受體 · 產生反應)`, targetX - 88, 226);
+      ctx.fillStyle = '#94a8b0';
+      ctx.fillText(`非目標細胞 (無對應受體 · 不反應)`, nonTargetX - 86, 226);
+      ctx.fillStyle = '#87d69b';
+      ctx.font = '500 11px "Noto Sans TC", sans-serif';
+      ctx.fillText(`細胞反應強度：${Math.min(100, Math.round(simState.hormoneConc * (0.7 + simState.flowRate * 0.25)))}%`, targetX - 62, 248);
+    }
+    // Quiz Engine
+    function renderQuiz() {
+      const wrap = document.getElementById('quiz-container');
+      if (!wrap) return;
+      let correctCount = 0;
+      let answeredCount = 0;
+      wrap.innerHTML = QUIZ_DATA.map(function (item) {
+        const chosen = simState.quizAnswers[item.id];
+        const isAnswered = typeof chosen === 'number';
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === item.ans) correctCount++;
+        }
+        const optsHtml = item.opts.map(function (opt, idx) {
+          let cls = 'quiz-opt';
+          if (isAnswered) {
+            if (idx === item.ans) cls += ' correct';
+            else if (idx === chosen) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${item.id}', ${idx})">${opt}</button>`;
+        }).join('');
+        return `
+          <div class="quiz-item">
+            <strong style="font-size:0.95rem;">${item.q}</strong>
+            <div class="quiz-options">${optsHtml}</div>
+            ${isAnswered ? `<p style="margin:0; font-size:0.85rem; color:${chosen === item.ans ? 'var(--tertiary)' : 'var(--warning)'};">${chosen === item.ans ? '答對！' : '再想想：'}${item.explain}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+      const scoreEl = document.getElementById('quiz-score-text');
+      if (scoreEl) {
+        scoreEl.textContent = answeredCount === 0 ? `尚未作答 0 / ${QUIZ_DATA.length}` : `得分 ${correctCount} / ${QUIZ_DATA.length}（已答 ${answeredCount} 題）`;
+      }
+    }
+    function answerQuiz(qId, optIdx) {
+      simState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `點擊確認清除`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `清除測驗紀錄`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清除測驗紀錄`;
+      simState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+    // Code Inspector
+    function setCodeSection(sec) {
+      activeCodeSection = sec;
+      document.querySelectorAll('[data-codesec]').forEach(function (b) {
+        b.classList.toggle('btn-active', b.dataset.codesec === sec);
+      });
+      renderCodeView();
+    }
+    function filterCodeView() {
+      renderCodeView();
+    }
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+    function renderCodeView() {
+      const well = document.getElementById('code-well');
+      const stats = document.getElementById('code-stats-msg');
+      const searchEl = document.getElementById('code-search');
+      if (!well) return;
+      const allLines = capturedSourceCode.split('\n');
+      let startIdx = 0;
+      let endIdx = allLines.length;
+      if (activeCodeSection !== 'all') {
+        const markers = {
+          css: [`=== SECTION: CSS Aurora 設計系統 ===`, `</style>`],
+          html: [`=== SECTION: HTML 結構 ===`, `</main>`],
+          three: [`=== SECTION: Three.js 3D 心臟引擎 ===`, `=== SECTION: 間盤與荷爾蒙微觀模擬 ===`],
+          micro: [`=== SECTION: 間盤與荷爾蒙微觀模擬 ===`, `=== SECTION: 主動畫迴圈與啟動 ===`]
+        };
+        const pair = markers[activeCodeSection];
+        if (pair) {
+          const s = allLines.findIndex(function (l) { return l.includes(pair[0]); });
+          const e = allLines.findIndex(function (l, idx) { return idx > s && l.includes(pair[1]); });
+          if (s !== -1) startIdx = s;
+          if (e !== -1) endIdx = e + 1;
+        }
+      }
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      let matchCount = 0;
+      const htmlLines = [];
+      for (let i = startIdx; i < endIdx; i++) {
+        const lineText = allLines[i];
+        const isMatch = query.length > 0 && lineText.toLowerCase().includes(query);
+        if (isMatch) matchCount++;
+        htmlLines.push(
+          `<div class="code-line ${isMatch ? 'match' : ''}"><span class="line-num">${i + 1}</span><span>${escapeHtml(lineText)}</span></div>`
+        );
+      }
+      well.innerHTML = htmlLines.join('');
+      if (stats) {
+        stats.textContent = query
+          ? `顯示第 ${startIdx + 1}–${endIdx} 行 · 找到 ${matchCount} 處符合「${query}」`
+          : `共 ${allLines.length} 行完整程式碼（目前顯示 ${endIdx - startIdx} 行）`;
+      }
+    }
+    function copyFullSourceCode() {
+      const msg = document.getElementById('code-stats-msg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(capturedSourceCode).then(function () {
+          if (msg) msg.textContent = `已複製完整原始碼至剪貼簿（${capturedSourceCode.length} 字元）`;
+        }).catch(function () {
+          if (msg) msg.textContent = `瀏覽器限制剪貼簿存取，請改用「下載 .html」按鈕。`;
+        });
+      } else if (msg) {
+        msg.textContent = `請使用「下載 .html」匯出完整程式碼檔案。`;
+      }
+    }
+    function downloadSourceHtml() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: capturedSourceCode,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'cardio3d_physiology_tool.html'
+        });
+      } else {
+        const blob = new Blob([capturedSourceCode], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cardio3d_physiology_tool.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+    }
+    // === SECTION: 主動畫迴圈與啟動 ===
+    function resizeCanvases() {
+      const wrap3d = document.getElementById('heart-canvas-wrap');
+      if (wrap3d && webglFallbackMode) {
+        const c3d = document.getElementById('heart-3d-canvas');
+        if (c3d) {
+          c3d.width = Math.max(1, wrap3d.clientWidth);
+          c3d.height = Math.max(1, wrap3d.clientHeight);
+        }
+      } else if (wrap3d && threeRenderer && threeCamera && !webglFallbackMode) {
+        const w = Math.max(1, wrap3d.clientWidth);
+        const h = Math.max(1, wrap3d.clientHeight);
+        threeCamera.aspect = w / h;
+        threeCamera.updateProjectionMatrix();
+        threeRenderer.setSize(w, h);
+      }
+      ['ecg-canvas', 'disk-canvas', 'hormone-canvas'].forEach(function (id) {
+        const c = document.getElementById(id);
+        if (c && c.offsetWidth > 0 && c.offsetHeight > 0) {
+          c.width = c.offsetWidth;
+          c.height = c.offsetHeight;
+        }
+      });
+    }
+    let mainLoopId = null;
+    let lastTimestamp = performance.now();
+    function mainTick(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTimestamp) / 1000));
+      lastTimestamp = now;
+      updateHeartAnimation(dt);
+      updateAndDrawEcg();
+      if (activeModule === '2' && activeMechTab === '2b') {
+        drawIntercalatedDisk(dt);
+      }
+      if (activeModule === '2' && activeMechTab === '2c') {
+        drawHormoneTransport(dt);
+      }
+      mainLoopId = requestAnimationFrame(mainTick);
+    }
+    async function initApp() {
+      // Capture clean complete HTML snapshot before dynamic DOM mutations
+      capturedSourceCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      buildAnatomyQuickPills();
+      init3DHeart();
+      resizeCanvases();
+      renderQuiz();
+      updateTelemetry();
+      renderTimer();
+      window.addEventListener('resize', resizeCanvases);
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreAppState(saved);
+        } catch (err) {}
+      }
+      if (mainLoopId) cancelAnimationFrame(mainLoopId);
+      lastTimestamp = performance.now();
+      mainLoopId = requestAnimationFrame(mainTick);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+ 
+</body></html>
