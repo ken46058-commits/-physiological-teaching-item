@@ -907,73 +907,87 @@
       display: block;
     }
 
-    .phase-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .phase-pill {
-      font-size: 0.73rem;
-      padding: 3px 8px;
-      border-radius: var(--rounded-full);
-      background: var(--stage-surface);
-      color: var(--stage-muted);
-      border: 1px solid var(--stage-border);
-      transition: background-color var(--dur-micro), color var(--dur-micro);
-    }
-    .phase-pill.is-now {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      font-weight: 700;
-    }
-
-    .pressure-bars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-      padding-top: var(--space-xs);
-    }
-    .p-meter {
-      background: var(--stage-surface);
-      border-radius: var(--rounded);
-      padding: 6px 8px;
-    }
-    .p-meter-label {
-      font-size: 0.7rem;
-      color: var(--stage-muted);
-      display: flex;
-      justify-content: space-between;
-    }
-    .p-bar-track {
-      height: 6px;
-      background: var(--stage-bg);
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-      margin-top: 4px;
-    }
-    .p-bar-fill {
-      height: 100%;
-      width: 30%;
-      background: var(--primary);
-      transition: width 60ms linear;
-    }
-
-    .coronary-box {
-      background: var(--stage-surface);
-      border-radius: var(--rounded);
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.78rem;
-    }
-    .coronary-fill {
-      height: 8px;
-      border-radius: var(--rounded-full);
-      background: var(--oxygenated);
-      transition: width 60ms linear;
-    }
+.phase-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 62px;
+  align-content: flex-start;
+}
+.phase-pill {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--rounded-full);
+  background: var(--stage-surface);
+  color: var(--stage-muted);
+  border: 1px solid var(--stage-border);
+  white-space: nowrap;
+  transition: background-color var(--dur-micro), color var(--dur-micro);
+}
+.phase-pill.is-now {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.ecg-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+}
+.pressure-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+.p-meter {
+  background: var(--stage-surface);
+  border-radius: var(--rounded);
+  padding: 6px 8px;
+}
+.p-meter-label {
+  font-size: 0.7rem;
+  color: var(--stage-muted);
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.p-bar-track {
+  height: 6px;
+  background: var(--stage-bg);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.p-bar-fill {
+  height: 100%;
+  width: 30%;
+  background: var(--primary);
+  transition: width 60ms linear;
+}
+.coronary-box {
+  background: var(--stage-surface);
+  border-radius: var(--rounded);
+  padding: 8px 10px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.coronary-fill {
+  height: 8px;
+  border-radius: var(--rounded-full);
+  background: var(--oxygenated);
+  transition: width 60ms linear;
+}
 
     .inspector-card {
       background: var(--background);
